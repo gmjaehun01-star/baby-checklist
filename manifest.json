@@ -1,0 +1,15 @@
+{
+  "name": "우리 아기 지원금 수첩",
+  "short_name": "아기수첩",
+  "description": "부산 사상구 임신·출산 지원금 체크리스트",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAF7F0",
+  "theme_color": "#33523F",
+  "lang": "ko",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
