@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#33523F">
+<title>우리 아기 지원금 수첩</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap');
+:root{
+  --paper:#FAF7F0; --card:#FFF; --ink:#2E3A33; --soft:#7A8078;
+  --pine:#33523F; --sage:#5C8A6B; --rose:#C4737F; --line:#E7E1D4; --gold:#E9C46A;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--paper);color:var(--ink);font-family:'Noto Sans KR',sans-serif}
+.app{max-width:460px;margin:0 auto;padding:28px 18px 48px}
+.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--sage);font-weight:700;margin-bottom:8px}
+h1{font-family:'Gowun Batang',serif;font-size:34px;line-height:1.22;font-weight:700;color:var(--pine);margin-bottom:20px}
+.ledger{background:var(--pine);color:#F2EFE6;border-radius:14px;padding:18px 18px 14px}
+.ledger-row{display:flex;justify-content:space-between;align-items:baseline}
+.ledger-label{font-size:13px;opacity:.85}
+.ledger-amt b{font-family:'Gowun Batang',serif;font-size:30px;font-weight:700}
+.ledger-amt small{font-size:13px;opacity:.75;margin-left:3px}
+.bar{height:6px;background:rgba(255,255,255,.18);border-radius:3px;margin:12px 0 10px;overflow:hidden}
+.bar-fill{height:100%;background:var(--gold);border-radius:3px;transition:width .4s ease}
+.ledger-note{font-size:11.5px;line-height:1.5;opacity:.75}
+.phase{margin-top:30px}
+.phase-head{display:flex;justify-content:space-between;align-items:baseline}
+.phase-head h2{font-family:'Gowun Batang',serif;font-size:20px;color:var(--pine)}
+.phase-count{font-size:12px;color:var(--soft);font-weight:500}
+.phase-sub{font-size:12.5px;color:var(--soft);margin:3px 0 12px}
+.items{list-style:none;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;transition:opacity .2s}
+.card.done{opacity:.55}
+.card.done .card-title{text-decoration:line-through;text-decoration-color:var(--sage)}
+.card-main{display:flex;align-items:center;gap:11px}
+.tick{flex:none;width:24px;height:24px;border-radius:8px;border:1.6px solid var(--sage);background:transparent;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.card.done .tick{background:var(--sage);border-color:var(--sage)}
+.card-text{flex:1;text-align:left;background:none;border:none;font-family:inherit;color:inherit;cursor:pointer;padding:0}
+.card-title{display:block;font-size:14.5px;font-weight:700;line-height:1.4}
+.pill{font-style:normal;font-size:11px;font-weight:700;color:var(--rose);border:1px solid currentColor;border-radius:20px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.tag-custom{font-style:normal;font-size:10px;font-weight:700;color:var(--sage);border:1px solid currentColor;border-radius:20px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+.card-meta{display:block;font-size:12px;color:var(--soft);margin-top:2px}
+.chev{flex:none;color:var(--line);font-size:13px;transition:transform .2s}
+.chev.open{transform:rotate(180deg);color:var(--sage)}
+.card-detail{margin-top:10px;padding:10px 12px;background:var(--paper);border-radius:8px;font-size:12.5px;line-height:1.65;color:#4A5450}
+.del-btn{margin-top:8px;background:none;border:1px solid var(--line);color:var(--rose);font-size:11.5px;font-family:inherit;border-radius:8px;padding:5px 10px;cursor:pointer}
+.add-btn{margin-top:8px;width:100%;background:none;border:1.5px dashed var(--line);color:var(--soft);font-size:13px;font-family:inherit;font-weight:500;border-radius:12px;padding:11px;cursor:pointer}
+.add-btn:active{border-color:var(--sage);color:var(--sage)}
+.add-form{background:var(--card);border:1.5px dashed var(--sage);border-radius:12px;padding:14px;margin-top:8px;display:flex;flex-direction:column;gap:8px}
+.add-form input,.add-form textarea{font-family:inherit;font-size:13.5px;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:var(--paper);width:100%}
+.add-form textarea{resize:vertical;min-height:52px}
+.add-form-row{display:flex;gap:8px}
+.add-form-row input{flex:1}
+.add-actions{display:flex;gap:8px;margin-top:2px}
+.btn{flex:1;font-family:inherit;font-size:13.5px;font-weight:700;border-radius:9px;padding:10px;cursor:pointer;border:none}
+.btn-save{background:var(--sage);color:#fff}
+.btn-cancel{background:none;border:1px solid var(--line);color:var(--soft)}
+.foot{margin-top:36px;text-align:center}
+.foot p{font-size:11px;color:var(--soft);line-height:1.7}
+.foot-tools{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+.tool-btn{background:none;border:1px solid var(--line);color:var(--soft);font-size:11.5px;font-family:inherit;border-radius:20px;padding:6px 13px;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <p class="eyebrow">부산 사상구 · 첫째 아기</p>
+    <h1>우리 아기<br>지원금 수첩</h1>
+    <div class="ledger">
+      <div class="ledger-row">
+        <span class="ledger-label">챙긴 일시금·바우처</span>
+        <span class="ledger-amt"><b id="cashDone">0</b><small> / <span id="cashTotal">0</span>만원</small></span>
+      </div>
+      <div class="bar"><div class="bar-fill" id="barFill" style="width:0%"></div></div>
+      <p class="ledger-note" id="ledgerNote"></p>
+    </div>
+  </header>
+
+  <main id="phases"></main>
+
+  <footer class="foot">
+    <div class="foot-tools">
+      <button class="tool-btn" onclick="backupData()">백업 복사</button>
+      <button class="tool-btn" onclick="restoreData()">백업 복원</button>
+    </div>
+    <p>사상구보건소 051-310-4846 · 아이사랑 1566-3232</p>
+    <p>체크·추가 항목은 이 기기에 자동 저장됩니다.<br>금액·기준은 신청 시점에 보건소에서 최종 확인하세요.</p>
+  </footer>
+</div>
+
+<script>
+/* ─── 기본 데이터: 부산 사상구 · 시험관 단태아 · 외벌이 기준 ─── */
+const PHASES = [
+  { id:"now", label:"지금 · 임신 중", sub:"임신확인서 발급 완료 상태에서 바로 진행", items:[
+    { id:"voucher", name:"임신·출산 진료비 바우처", amount:100, where:"국민행복카드 (카드사·복지로)", when:"지금 바로", detail:"단태아 100만원. 병원·약국 진료비 결제에 사용, 출산 후 2년까지 사용 가능. 임신확인서로 신청." },
+    { id:"folate", name:"엽산제 수령", where:"사상구보건소", when:"임신 12주 이내", detail:"보건소 등록 임산부 대상, 임신 전후 3개월분 지원. 모자보건수첩도 함께 수령." },
+    { id:"iron", name:"철분제 수령", where:"사상구보건소", when:"임신 16주 이후", detail:"16주 이상 등록 임산부 대상 5개월분 지원. 16주 되면 방문." },
+    { id:"dental", name:"임산부 구강검진·스케일링", where:"사상구보건소", when:"임신 중 아무 때나", detail:"무료 구강검진 및 스케일링. 입덧 안정기(중기)에 받는 것이 편함." },
+    { id:"mamacall", name:"마마콜 (임산부 콜택시)", where:"마마콜 앱 설치", when:"지금 바로", detail:"부산 임산부 택시요금 65% 할인. 월 할인 한도는 보건소(051-310-4846)에서 최신 기준 확인." },
+    { id:"pinklight", name:"핑크라이트 비콘 수령", where:"사상구보건소", when:"지금 바로", detail:"도시철도 임산부 배려석 알리미. 앱 설치 후 비콘 연동." },
+    { id:"class", name:"출산준비교실 신청", where:"사상구보건소", when:"임신 16주 이상", detail:"무료 출산·육아 교육. 회차별 모집이라 미리 일정 확인." },
+    { id:"injection", name:"난임 주사제(프로게스테론) 지원", where:"부산시 · 보건소", when:"해당 시", detail:"시술 병원 외에서 유지기 주사를 맞는 경우 주사행위료 회당 최대 1만원, 56회 한도." },
+    { id:"highrisk", name:"고위험 임산부 의료비 (해당 시)", where:"보건소", when:"입원치료 발생 시", detail:"절박유산·조기진통 등 19대 질환 입원 시 비급여의 90%, 최대 300만원. 만 40세 고령임신은 해당 가능성이 있으니 기억해두기. 중위소득 180% 이하(충족)." }
+  ]},
+  { id:"before", label:"출산 전 준비", sub:"예정일 기준 미리 신청해야 하는 것", items:[
+    { id:"doula", name:"산모·신생아 건강관리 신청", where:"복지로 · 사상구보건소", when:"출산예정일 40일 전부터", detail:"정부지원 산후도우미 바우처. 건보료 기준 중위소득 150% 이하(충족). 예정일 40일 전~출산 후 30일까지 신청 가능하지만 미리 해두는 게 안전." },
+    { id:"joriwon", name:"산후조리원·도우미 예약", where:"직접 예약", when:"중기(20주 전후) 권장", detail:"부산형 산후조리경비 100만원 사용처 가능 여부를 예약 전에 확인하면 좋음." }
+  ]},
+  { id:"birth", label:"출생신고 때 한 번에", sub:"행정복지센터 '행복출산 원스톱' 통합신청서 1장", items:[
+    { id:"firstmeet", name:"첫만남이용권", amount:200, where:"행복출산 원스톱", when:"출생신고 시", detail:"첫째아 200만원 바우처. 출생일로부터 2년간 사용, 유흥·사행 업종 제외 대부분 사용 가능." },
+    { id:"sasang", name:"사상구 출산축하금", amount:20, where:"행복출산 원스톱", when:"출생신고 시", detail:"첫째아 20만원 현금. 부모 중 1인 이상과 자녀가 사상구 주민등록 필요." },
+    { id:"goods", name:"부산시 출산용품", where:"행복출산 원스톱", when:"출생신고 시", detail:"체온계·로션·내의세트 등 출산용품 세트 중 택1." },
+    { id:"parentpay", name:"부모급여 신청", where:"행복출산 원스톱", when:"출생 60일 이내 필수", detail:"0세 월 100만원, 1세 월 50만원. 출생 후 60일 이내 신청해야 출생월부터 소급 지급 — 놓치면 신청월부터라 손해." },
+    { id:"childpay", name:"아동수당 신청", where:"행복출산 원스톱", when:"출생신고 시", detail:"비수도권 월 10만 5천원(2026년 지역 차등 기준), 만 8세 미만까지." },
+    { id:"electric", name:"출산가구 전기요금 할인", where:"행복출산 원스톱 · 한전 123", when:"출생신고 시", detail:"출생 3년 미만 가구 전기요금 30% 할인(월 최대 16,000원, 7~8월 28,000원)." }
+  ]},
+  { id:"after", label:"출산 후", sub:"기한이 있으니 순서대로", items:[
+    { id:"postcare", name:"부산형 산후조리경비 청구", amount:100, where:"정부24 · 사상구보건소", when:"사용 6개월 · 신청 1년 이내", detail:"출생아 1인당 최대 100만원, 지출 영수증 증빙 후 현금 지급. 산모 또는 남편 명의 카드 결제분만 인정, 바우처 결제분은 제외." },
+    { id:"pump", name:"유축기 무료 대여", where:"사상구보건소", when:"출산 후", detail:"사상구 출산가정 3주간 무료 대여." },
+    { id:"paternity", name:"배우자 출산휴가 (남편)", where:"남편 회사", when:"출산 후", detail:"유급 20일. 회사에 미리 일정 공유해두면 좋음." },
+    { id:"leave", name:"육아휴직 급여 (남편, 선택)", where:"고용센터", when:"사용 시", detail:"첫 3개월 월 최대 250만원 등 구간별 지급. 부모급여 월 100만원과 조합해 가계 계획." }
+  ]}
+];
+
+const KEY = "busan-baby-checklist-v1";
+let state = { checked:{}, custom:{} };   // custom: { phaseId: [ {id,name,amount,where,when,detail} ] }
+let expanded = null;
+let addingPhase = null;
+
+/* ─── 저장/불러오기 ─── */
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(raw){ const p = JSON.parse(raw); state.checked = p.checked||{}; state.custom = p.custom||{}; }
+  }catch(e){}
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch(e){ alert("저장에 실패했습니다. 브라우저 저장 공간을 확인해주세요."); }
+}
+
+/* ─── 백업 ─── */
+function backupData(){
+  const json = JSON.stringify(state);
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(json).then(
+      ()=>alert("백업 데이터가 복사되었습니다.\n메모장 등에 붙여넣어 보관하세요."),
+      ()=>prompt("아래 내용을 복사해 보관하세요:", json)
+    );
+  }else{ prompt("아래 내용을 복사해 보관하세요:", json); }
+}
+function restoreData(){
+  const raw = prompt("백업 데이터를 붙여넣으세요:");
+  if(!raw) return;
+  try{
+    const p = JSON.parse(raw);
+    if(typeof p !== "object" || !p) throw 0;
+    state.checked = p.checked||{}; state.custom = p.custom||{};
+    save(); render();
+    alert("복원되었습니다.");
+  }catch(e){ alert("데이터 형식이 올바르지 않습니다."); }
+}
+
+/* ─── 항목 조작 ─── */
+function allItems(){
+  return PHASES.flatMap(p => [...p.items, ...(state.custom[p.id]||[])]);
+}
+function toggle(id){
+  state.checked[id] = !state.checked[id];
+  save(); render();
+}
+function toggleExpand(id){
+  expanded = (expanded===id) ? null : id;
+  render();
+}
+function openAdd(phaseId){ addingPhase = phaseId; render();
+  const el = document.getElementById("add-name"); if(el) el.focus();
+}
+function cancelAdd(){ addingPhase = null; render(); }
+function saveAdd(phaseId){
+  const name = document.getElementById("add-name").value.trim();
+  if(!name){ alert("항목 이름을 입력해주세요."); return; }
+  const amountRaw = document.getElementById("add-amount").value.trim();
+  const amount = amountRaw ? parseInt(amountRaw,10) : 0;
+  const item = {
+    id: "c_" + Date.now(),
+    name,
+    amount: (isNaN(amount)||amount<=0) ? 0 : amount,
+    where: document.getElementById("add-where").value.trim() || "직접 확인",
+    when: document.getElementById("add-when").value.trim() || "-",
+    detail: document.getElementById("add-detail").value.trim() || "직접 추가한 항목입니다.",
+    custom: true
+  };
+  if(!state.custom[phaseId]) state.custom[phaseId] = [];
+  state.custom[phaseId].push(item);
+  addingPhase = null;
+  save(); render();
+}
+function removeCustom(phaseId, itemId){
+  if(!confirm("이 항목을 삭제할까요?")) return;
+  state.custom[phaseId] = (state.custom[phaseId]||[]).filter(i=>i.id!==itemId);
+  delete state.checked[itemId];
+  save(); render();
+}
+
+/* ─── 렌더 ─── */
+function esc(s){ return String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function render(){
+  const items = allItems();
+  const cashTotal = items.reduce((s,i)=>s+(i.amount||0),0);
+  const cashDone = items.reduce((s,i)=>s+((state.checked[i.id]&&i.amount)?i.amount:0),0);
+  const doneCount = items.filter(i=>state.checked[i.id]).length;
+
+  document.getElementById("cashDone").textContent = cashDone;
+  document.getElementById("cashTotal").textContent = cashTotal;
+  document.getElementById("barFill").style.width = (cashTotal? (cashDone/cashTotal*100):0) + "%";
+  document.getElementById("ledgerNote").textContent =
+    "+ 부모급여 월 100만원 · 아동수당 월 10.5만원은 매월 별도 입금 · " + doneCount + "/" + items.length + "개 완료";
+
+  const main = document.getElementById("phases");
+  main.innerHTML = PHASES.map(phase=>{
+    const list = [...phase.items, ...(state.custom[phase.id]||[])];
+    const done = list.filter(i=>state.checked[i.id]).length;
+
+    const cards = list.map(item=>{
+      const isDone = !!state.checked[item.id];
+      const isOpen = expanded===item.id;
+      return `
+      <li class="card ${isDone?"done":""}">
+        <div class="card-main">
+          <button class="tick" aria-label="완료 체크" onclick="toggle('${item.id}')">
+            ${isDone?'<svg viewBox="0 0 16 16" width="13" height="13"><path d="M2.5 8.5l3.5 3.5 7-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':""}
+          </button>
+          <button class="card-text" onclick="toggleExpand('${item.id}')">
+            <span class="card-title">${esc(item.name)}
+              ${item.amount?`<em class="pill">${item.amount}만원</em>`:""}
+              ${item.custom?'<em class="tag-custom">직접 추가</em>':""}
+            </span>
+            <span class="card-meta">${esc(item.where)} · ${esc(item.when)}</span>
+          </button>
+          <span class="chev ${isOpen?"open":""}">▾</span>
+        </div>
+        ${isOpen?`
+          <p class="card-detail">${esc(item.detail)}</p>
+          ${item.custom?`<button class="del-btn" onclick="removeCustom('${phase.id}','${item.id}')">항목 삭제</button>`:""}
+        `:""}
+      </li>`;
+    }).join("");
+
+    const addUI = (addingPhase===phase.id) ? `
+      <div class="add-form">
+        <input id="add-name" placeholder="항목 이름 (예: 임산부 친환경농산물 꾸러미)">
+        <div class="add-form-row">
+          <input id="add-amount" type="number" inputmode="numeric" placeholder="금액(만원, 선택)">
+          <input id="add-when" placeholder="시기 (예: 출산 후)">
+        </div>
+        <input id="add-where" placeholder="신청처 (예: 보건소)">
+        <textarea id="add-detail" placeholder="메모 (조건, 기한, 확인할 것 등)"></textarea>
+        <div class="add-actions">
+          <button class="btn btn-cancel" onclick="cancelAdd()">취소</button>
+          <button class="btn btn-save" onclick="saveAdd('${phase.id}')">추가</button>
+        </div>
+      </div>` :
+      `<button class="add-btn" onclick="openAdd('${phase.id}')">+ 항목 직접 추가</button>`;
+
+    return `
+    <section class="phase">
+      <div class="phase-head">
+        <h2>${esc(phase.label)}</h2>
+        <span class="phase-count">${done}/${list.length}</span>
+      </div>
+      <p class="phase-sub">${esc(phase.sub)}</p>
+      <ul class="items">${cards}</ul>
+      ${addUI}
+    </section>`;
+  }).join("");
+}
+
+load();
+render();
+</script>
+</body>
+</html>
