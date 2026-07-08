@@ -81,13 +81,50 @@ h1{font-family:'Gowun Batang',serif;font-size:34px;line-height:1.22;font-weight:
 .tool-btn{background:none;border:1px solid var(--line);color:var(--soft);font-size:11.5px;font-family:inherit;border-radius:20px;padding:6px 13px;cursor:pointer}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.week-line{font-size:13px;color:var(--pine);font-weight:700;margin:-8px 0 14px}
+.week-line small{color:var(--soft);font-weight:400;margin-left:6px}
+.upcoming{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.upcoming h3{font-family:'Gowun Batang',serif;font-size:15px;color:var(--pine);margin-bottom:8px}
+.upcoming ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.upcoming li{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;cursor:pointer;padding:4px 0}
+.upcoming .u-name{flex:1;font-weight:500}
+.upcoming .u-d{flex:none;font-size:11px;font-weight:700;border-radius:20px;padding:2px 8px;background:var(--paper);color:var(--pine)}
+.upcoming .u-d.hot{background:var(--rose);color:#fff}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#1E241F; --card:#2A322B; --ink:#E8E4D8; --soft:#9AA396;
+    --pine:#A8C5B0; --sage:#6FA381; --rose:#D98A96; --line:#3A423B; --gold:#E9C46A;
+  }
+  .ledger{background:#2F4437;color:#EDEAE0}
+  .link-btn{background:#3E5A48}
+  .memo-box,.recv-box{background:var(--card)}
+}
+.head-top{display:flex;justify-content:space-between;align-items:flex-start}
+.help-btn{flex:none;background:var(--card);border:1px solid var(--line);color:var(--pine);font-family:inherit;font-size:12px;font-weight:700;border-radius:20px;padding:6px 13px;cursor:pointer;margin-top:2px}
+.filter-row{display:flex;justify-content:flex-end;margin-top:14px}
+.filter-btn{background:none;border:1px solid var(--line);color:var(--soft);font-family:inherit;font-size:11.5px;border-radius:20px;padding:5px 12px;cursor:pointer}
+.filter-btn.on{background:var(--sage);border-color:var(--sage);color:#fff}
+.modal-bg{position:fixed;inset:0;background:rgba(30,36,31,.55);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+.modal{background:var(--paper);width:100%;max-width:460px;max-height:86vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:22px 20px 30px}
+.modal h2{font-family:'Gowun Batang',serif;font-size:21px;color:var(--pine);margin-bottom:4px}
+.modal .m-sub{font-size:12px;color:var(--soft);margin-bottom:14px}
+.m-sec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:9px}
+.m-sec h3{font-size:13.5px;color:var(--pine);margin-bottom:5px}
+.m-sec p{font-size:12.5px;line-height:1.7;color:var(--ink)}
+.m-close{width:100%;margin-top:10px;background:var(--pine);color:#fff;border:none;font-family:inherit;font-size:14px;font-weight:700;border-radius:11px;padding:13px;cursor:pointer}
 </style>
 </head>
 <body>
 <div class="app">
   <header>
-    <p class="eyebrow">부산 사상구 · 첫째 아기</p>
-    <h1>우리 아기<br>지원금 수첩</h1>
+    <div class="head-top">
+      <div>
+        <p class="eyebrow">부산 사상구 · 첫째 아기</p>
+        <h1>우리 아기<br>지원금 수첩</h1>
+      </div>
+      <button class="help-btn" onclick="openGuide()">사용법</button>
+    </div>
+    <p class="week-line" id="weekLine" style="display:none"></p>
 
     <div class="dates">
       <div class="date-box">
@@ -109,15 +146,45 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
       <p class="ledger-note" id="ledgerNote"></p>
       <p class="ledger-real" id="ledgerReal" style="display:none"></p>
     </div>
+
+    <div class="upcoming" id="upcoming" style="display:none">
+      <h3>다가오는 일정</h3>
+      <ul id="upcomingList"></ul>
+    </div>
+
+    <div class="filter-row">
+      <button class="filter-btn" id="hideDoneBtn" onclick="toggleHideDone()">완료 항목 숨기기</button>
+    </div>
   </header>
 
   <main id="phases"></main>
 
+  <div class="modal-bg" id="guideModal" style="display:none" onclick="if(event.target===this)closeGuide()">
+    <div class="modal">
+      <h2>사용법 안내</h2>
+      <p class="m-sub">이 수첩은 임신~출산 후까지 받을 수 있는 지원금을 놓치지 않도록 돕는 앱입니다.</p>
+      <div class="m-sec"><h3>1. 날짜부터 입력하세요</h3><p>상단 <b>출산예정일</b>을 입력하면 임신 주차와 각 항목의 신청 가능일·마감일(D-Day)이 자동 계산됩니다. 아기가 태어나면 <b>출생일</b>을 입력하세요 — 부모급여 60일 마감 등이 정확해집니다.</p></div>
+      <div class="m-sec"><h3>2. 체크와 상세보기</h3><p>왼쪽 네모를 누르면 완료 체크(완료 날짜 자동 기록), 항목 이름을 누르면 상세 설명이 펼쳐집니다. 펼친 화면에서 <b>신청처 바로가기 · 캘린더 등록 · 메모 · 실제 수령 금액</b>을 쓸 수 있습니다.</p></div>
+      <div class="m-sec"><h3>3. 다가오는 일정</h3><p>마감 30일 이내이거나 곧 신청 가능해지는 항목이 상단에 자동으로 모입니다. 빨간 배지는 서둘러야 하는 항목입니다.</p></div>
+      <div class="m-sec"><h3>4. 새 혜택은 직접 추가</h3><p>각 단계 맨 아래 <b>+ 항목 직접 추가</b>로 새로 알게 된 혜택을 넣을 수 있습니다. 금액을 입력하면 상단 합계에 자동 반영됩니다.</p></div>
+      <div class="m-sec"><h3>5. 남편과 공유 · 백업</h3><p>화면 맨 아래 <b>남편과 공유</b>를 누르면 현재 상태가 담긴 링크가 복사됩니다. 카톡으로 보내면 남편 폰에 그대로 옮겨집니다. 폰 교체 전에는 <b>파일로 백업</b>을 눌러 저장해두세요.</p></div>
+      <div class="m-sec"><h3>6. 궁금할 때</h3><p>사상구보건소 051-310-4846 · 아이사랑 1566-3232. 금액·조건은 신청 시점에 최종 확인하세요.</p></div>
+      <button class="m-close" onclick="closeGuide()">시작하기</button>
+    </div>
+  </div>
+
   <footer class="foot">
     <div class="foot-tools">
-      <button class="tool-btn" onclick="backupData()">백업 복사</button>
-      <button class="tool-btn" onclick="restoreData()">백업 복원</button>
+      <button class="tool-btn" onclick="shareLink()">남편과 공유</button>
+      <button class="tool-btn" onclick="backupFile()">파일로 백업</button>
+      <button class="tool-btn" onclick="document.getElementById('restoreInput').click()">파일 복원</button>
     </div>
+    <div class="foot-tools">
+      <button class="tool-btn" onclick="backupData()">텍스트 백업</button>
+      <button class="tool-btn" onclick="restoreData()">텍스트 복원</button>
+      <button class="tool-btn" onclick="exportAllCalendar()">캘린더 일괄 등록</button>
+    </div>
+    <input type="file" id="restoreInput" accept=".json" style="display:none" onchange="restoreFile(this)">
     <p>사상구보건소 051-310-4846 · 아이사랑 1566-3232</p>
     <p>체크·메모·추가 항목은 이 기기에 자동 저장됩니다.<br>금액·기준은 신청 시점에 보건소에서 최종 확인하세요.</p>
   </footer>
@@ -166,7 +233,7 @@ const PHASES = [
 ];
 
 const KEY = "busan-baby-checklist-v1";
-let state = { checked:{}, checkedDates:{}, custom:{}, notes:{}, received:{}, edd:"", birth:"" };
+let state = { checked:{}, checkedDates:{}, custom:{}, notes:{}, received:{}, edd:"", birth:"", seenGuide:false, hideDone:false };
 let expanded = null;
 let addingPhase = null;
 
@@ -183,6 +250,8 @@ function load(){
       state.received = p.received||{};
       state.edd = p.edd||"";
       state.birth = p.birth||"";
+      state.seenGuide = !!p.seenGuide;
+      state.hideDone = !!p.hideDone;
     }
   }catch(e){}
 }
@@ -261,6 +330,141 @@ function addToCalendar(itemId){
   a.href=URL.createObjectURL(blob);
   a.download=item.name.replace(/[\\/:*?"<>|]/g,"")+".ics";
   document.body.appendChild(a); a.click(); a.remove();
+}
+
+/* ─── 공유 링크 (남편 폰으로 상태 전송) ─── */
+function encState(){ return btoa(unescape(encodeURIComponent(JSON.stringify(state)))); }
+function decState(s){ return JSON.parse(decodeURIComponent(escape(atob(s)))); }
+function shareLink(){
+  const url = location.origin + location.pathname + "#share=" + encState();
+  const done = ()=>alert("공유 링크가 복사되었습니다.\n카톡 등으로 남편에게 보내면, 링크를 여는 순간 현재 체크 상태가 그대로 옮겨집니다.");
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(done, ()=>prompt("아래 링크를 복사해 전달하세요:", url));
+  }else{ prompt("아래 링크를 복사해 전달하세요:", url); }
+}
+function checkShareImport(){
+  if(location.hash.indexOf("#share=")!==0) return;
+  try{
+    const p = decState(location.hash.slice(7));
+    if(confirm("공유받은 체크 상태를 불러올까요?\n(이 기기의 기존 기록을 덮어씁니다)")){
+      state.checked=p.checked||{}; state.checkedDates=p.checkedDates||{};
+      state.custom=p.custom||{}; state.notes=p.notes||{};
+      state.received=p.received||{}; state.edd=p.edd||""; state.birth=p.birth||"";
+      save();
+    }
+  }catch(e){ alert("공유 링크 데이터를 읽지 못했습니다."); }
+  history.replaceState(null,"",location.pathname);
+}
+
+/* ─── 파일 백업/복원 ─── */
+function backupFile(){
+  const blob = new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "아기수첩_백업_" + todayISO() + ".json";
+  document.body.appendChild(a); a.click(); a.remove();
+}
+function restoreFile(input){
+  const f = input.files && input.files[0];
+  if(!f) return;
+  const r = new FileReader();
+  r.onload = ()=>{
+    try{
+      const p = JSON.parse(r.result);
+      if(typeof p !== "object" || !p) throw 0;
+      state.checked=p.checked||{}; state.checkedDates=p.checkedDates||{};
+      state.custom=p.custom||{}; state.notes=p.notes||{};
+      state.received=p.received||{}; state.edd=p.edd||""; state.birth=p.birth||"";
+      save(); syncDateInputs(); render();
+      alert("복원되었습니다.");
+    }catch(e){ alert("백업 파일 형식이 올바르지 않습니다."); }
+    input.value = "";
+  };
+  r.readAsText(f);
+}
+
+/* ─── 임신 주차 / 생후 일수 ─── */
+function renderWeekLine(){
+  const el = document.getElementById("weekLine");
+  const birth = parseD(state.birth), edd = parseD(state.edd);
+  if(birth){
+    const n = -daysTo(birth);
+    if(n>=0){ el.style.display="block"; el.innerHTML = "생후 <b>"+n+"일</b><small>"+(Math.floor(n/7)>0?Math.floor(n/7)+"주 "+(n%7)+"일":"")+"</small>"; return; }
+  }
+  if(edd){
+    const dp = 280 - daysTo(edd);
+    if(dp>=0 && dp<=294){
+      el.style.display="block";
+      el.innerHTML = "오늘 임신 <b>"+Math.floor(dp/7)+"주 "+(dp%7)+"일</b><small>예정일까지 D-"+daysTo(edd)+"</small>";
+      return;
+    }
+  }
+  el.style.display="none";
+}
+
+/* ─── 다가오는 일정 요약 ─── */
+function goItem(id){
+  expanded = id; render();
+  const el = document.getElementById("card-"+id);
+  if(el) el.scrollIntoView({behavior:"smooth", block:"center"});
+}
+function renderUpcoming(){
+  const box = document.getElementById("upcoming");
+  const rows = [];
+  allItems().forEach(item=>{
+    if(state.checked[item.id]) return;
+    const due = calcDue(item); if(!due) return;
+    const n = daysTo(due), dir = item.due.dir;
+    if(dir==="until" && n>=0 && n<=30) rows.push({item, n, text:fmtMD(due)+" 마감 D-"+n, hot:n<=21});
+    else if(dir==="from" && n>=0 && n<=14) rows.push({item, n:n+100, text:fmtMD(due)+"부터 가능", hot:false});
+    else if(dir==="from" && n<0 && n>=-14) rows.push({item, n:n+200, text:"지금 가능", hot:false});
+  });
+  if(!rows.length){ box.style.display="none"; return; }
+  rows.sort((a,b)=>a.n-b.n);
+  box.style.display="block";
+  document.getElementById("upcomingList").innerHTML = rows.map(r=>
+    `<li onclick="goItem('${r.item.id}')">
+      <span class="u-name">${esc(r.item.name)}</span>
+      <span class="u-d ${r.hot?"hot":""}">${r.text}</span>
+    </li>`).join("");
+}
+
+/* ─── 사용법 안내 (첫 실행 시 자동 표시) ─── */
+function openGuide(){ document.getElementById("guideModal").style.display="flex"; }
+function closeGuide(){
+  document.getElementById("guideModal").style.display="none";
+  if(!state.seenGuide){ state.seenGuide=true; save(); }
+}
+
+/* ─── 완료 항목 숨기기 ─── */
+function toggleHideDone(){ state.hideDone=!state.hideDone; save(); render(); }
+
+/* ─── 캘린더 일괄 등록 ─── */
+function icsEvent(item, due){
+  const end=new Date(due); end.setDate(end.getDate()+1);
+  const title=(item.due.dir==="until"?"[마감] ":"[가능일] ")+item.name;
+  return ["BEGIN:VEVENT","UID:"+item.id+"@babycheck","DTSTAMP:"+icsDate(new Date())+"T000000Z",
+    "DTSTART;VALUE=DATE:"+icsDate(due),"DTEND;VALUE=DATE:"+icsDate(end),
+    "SUMMARY:"+title.replace(/,/g,"\\,"),
+    "DESCRIPTION:"+(item.detail||"").replace(/,/g,"\\,").replace(/\n/g,"\\n"),
+    "BEGIN:VALARM","TRIGGER:-P3D","ACTION:DISPLAY","DESCRIPTION:"+title,"END:VALARM",
+    "END:VEVENT"].join("\r\n");
+}
+function exportAllCalendar(){
+  const events=[];
+  allItems().forEach(item=>{
+    if(state.checked[item.id]) return;
+    const due=calcDue(item);
+    if(due && daysTo(due)>=0) events.push(icsEvent(item,due));
+  });
+  if(!events.length){ alert("등록할 일정이 없습니다.\n출산예정일(또는 출생일)을 먼저 입력했는지 확인해주세요."); return; }
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//babycheck//KR",...events,"END:VCALENDAR"].join("\r\n");
+  const blob=new Blob([ics],{type:"text/calendar"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="아기수첩_전체일정.ics";
+  document.body.appendChild(a); a.click(); a.remove();
+  alert(events.length+"개 일정 파일이 저장되었습니다.\n파일을 열면 구글 캘린더에 3일 전 알림과 함께 등록됩니다.");
 }
 
 /* ─── 항목 조작 ─── */
@@ -346,12 +550,19 @@ function render(){
   if(realSum>0){ realEl.style.display="block"; realEl.textContent="실제 수령 확인 합계 "+realSum+"만원"; }
   else realEl.style.display="none";
 
+  renderWeekLine();
+  renderUpcoming();
+  const hd=document.getElementById("hideDoneBtn");
+  hd.textContent = state.hideDone ? "완료 항목 보기" : "완료 항목 숨기기";
+  hd.className = "filter-btn" + (state.hideDone ? " on" : "");
+
   const main=document.getElementById("phases");
   main.innerHTML=PHASES.map(phase=>{
     const list=[...phase.items, ...(state.custom[phase.id]||[])];
     const done=list.filter(i=>state.checked[i.id]).length;
+    const visible=state.hideDone ? list.filter(i=>!state.checked[i.id]) : list;
 
-    const cards=list.map(item=>{
+    const cards=visible.map(item=>{
       const isDone=!!state.checked[item.id];
       const isOpen=expanded===item.id;
       const badge=ddayBadge(item,isDone);
@@ -363,7 +574,7 @@ function render(){
       const calBtn=item.due?`<button class="link-btn ghost" onclick="addToCalendar('${item.id}')">캘린더 등록</button>`:"";
 
       return `
-      <li class="card ${isDone?"done":""} ${badge.urgent?"urgent":""}">
+      <li class="card ${isDone?"done":""} ${badge.urgent?"urgent":""}" id="card-${item.id}">
         <div class="card-main">
           <button class="tick" aria-label="완료 체크" onclick="toggle('${item.id}')">
             ${isDone?'<svg viewBox="0 0 16 16" width="13" height="13"><path d="M2.5 8.5l3.5 3.5 7-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':""}
@@ -424,8 +635,10 @@ function render(){
 }
 
 load();
+checkShareImport();
 syncDateInputs();
 render();
+if(!state.seenGuide) openGuide();
 
 if("serviceWorker" in navigator){
   navigator.serviceWorker.register("./sw.js").catch(()=>{});

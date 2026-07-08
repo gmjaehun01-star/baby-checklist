@@ -1,5 +1,5 @@
 /* 앱을 수정해서 다시 올릴 때는 아래 버전 숫자를 1 올려주세요 (v2 → v3) */
-const CACHE_VERSION = "baby-v2";
+const CACHE_VERSION = "baby-v4";
 
 const ASSETS = [
   "./",
