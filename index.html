@@ -17,12 +17,19 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{background:var(--paper);color:var(--ink);font-family:'Noto Sans KR',sans-serif}
 .app{max-width:460px;margin:0 auto;padding:28px 18px 48px}
+.head-top{display:flex;justify-content:space-between;align-items:flex-start}
 .eyebrow{font-size:12px;letter-spacing:.14em;color:var(--sage);font-weight:700;margin-bottom:8px}
 h1{font-family:'Gowun Batang',serif;font-size:34px;line-height:1.22;font-weight:700;color:var(--pine);margin-bottom:16px}
+.help-btn{flex:none;background:var(--card);border:1px solid var(--line);color:var(--pine);font-family:inherit;font-size:12px;font-weight:700;border-radius:20px;padding:6px 13px;cursor:pointer;margin-top:2px}
+.week-line{font-size:13px;color:var(--pine);font-weight:700;margin:-8px 0 14px}
+.week-line small{color:var(--soft);font-weight:400;margin-left:6px}
 .dates{display:flex;gap:8px;margin-bottom:12px}
 .date-box{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
 .date-box label{display:block;font-size:11px;color:var(--soft);font-weight:700;margin-bottom:3px}
 .date-box input{width:100%;border:none;background:none;font-family:inherit;font-size:14px;color:var(--pine);font-weight:700}
+.tabs{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;margin-bottom:12px}
+.tab{flex:1;background:none;border:none;font-family:inherit;font-size:13.5px;font-weight:700;color:var(--soft);border-radius:9px;padding:9px 0;cursor:pointer}
+.tab.on{background:var(--pine);color:#fff}
 .ledger{background:var(--pine);color:#F2EFE6;border-radius:14px;padding:18px 18px 14px}
 .ledger-row{display:flex;justify-content:space-between;align-items:baseline}
 .ledger-label{font-size:13px;opacity:.85}
@@ -32,11 +39,22 @@ h1{font-family:'Gowun Batang',serif;font-size:34px;line-height:1.22;font-weight:
 .bar-fill{height:100%;background:var(--gold);border-radius:3px;transition:width .4s ease}
 .ledger-note{font-size:11.5px;line-height:1.5;opacity:.75}
 .ledger-real{font-size:12px;margin-top:4px;color:var(--gold);font-weight:700}
+.upcoming{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.upcoming h3{font-family:'Gowun Batang',serif;font-size:15px;color:var(--pine);margin-bottom:8px}
+.upcoming ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.upcoming li{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;cursor:pointer;padding:4px 0}
+.upcoming .u-name{flex:1;font-weight:500}
+.upcoming .u-d{flex:none;font-size:11px;font-weight:700;border-radius:20px;padding:2px 8px;background:var(--paper);color:var(--pine)}
+.upcoming .u-d.hot{background:var(--rose);color:#fff}
+.filter-row{display:flex;justify-content:flex-end;margin-top:14px}
+.filter-btn{background:none;border:1px solid var(--line);color:var(--soft);font-family:inherit;font-size:11.5px;border-radius:20px;padding:5px 12px;cursor:pointer}
+.filter-btn.on{background:var(--sage);border-color:var(--sage);color:#fff}
 .phase{margin-top:30px}
 .phase-head{display:flex;justify-content:space-between;align-items:baseline}
 .phase-head h2{font-family:'Gowun Batang',serif;font-size:20px;color:var(--pine)}
 .phase-count{font-size:12px;color:var(--soft);font-weight:500}
 .phase-sub{font-size:12.5px;color:var(--soft);margin:3px 0 12px}
+.budget-line{font-size:12px;color:var(--pine);font-weight:700;margin:2px 0 12px}
 .items{list-style:none;display:flex;flex-direction:column;gap:8px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;transition:opacity .2s}
 .card.urgent{border-color:var(--rose);box-shadow:0 0 0 1px var(--rose)}
@@ -48,9 +66,14 @@ h1{font-family:'Gowun Batang',serif;font-size:34px;line-height:1.22;font-weight:
 .card-text{flex:1;text-align:left;background:none;border:none;font-family:inherit;color:inherit;cursor:pointer;padding:0}
 .card-title{display:block;font-size:14.5px;font-weight:700;line-height:1.4}
 .pill{font-style:normal;font-size:11px;font-weight:700;color:var(--rose);border:1px solid currentColor;border-radius:20px;padding:1px 7px;margin-left:6px;vertical-align:1px}
-.tag-custom{font-style:normal;font-size:10px;font-weight:700;color:var(--sage);border:1px solid currentColor;border-radius:20px;padding:1px 6px;margin-left:6px;vertical-align:1px}
 .dday{font-style:normal;font-size:10.5px;font-weight:700;border-radius:20px;padding:1px 7px;margin-left:6px;vertical-align:1px;background:var(--paper);color:var(--pine)}
 .dday.hot{background:var(--rose);color:#fff}
+.tg{font-style:normal;font-size:10px;font-weight:700;border-radius:20px;padding:1px 6px;margin-left:5px;vertical-align:1px;border:1px solid currentColor}
+.tg-req{color:var(--rose)}
+.tg-opt{color:var(--soft)}
+.tg-used{color:#8A7A4A}
+.tg-vou{color:var(--sage)}
+.tg-custom{color:var(--sage)}
 .card-meta{display:block;font-size:12px;color:var(--soft);margin-top:2px}
 .chev{flex:none;color:var(--line);font-size:13px;transition:transform .2s}
 .chev.open{transform:rotate(180deg);color:var(--sage)}
@@ -61,8 +84,8 @@ h1{font-family:'Gowun Batang',serif;font-size:34px;line-height:1.22;font-weight:
 .link-btn.ghost{background:none;border:1px solid var(--line);color:var(--pine)}
 .memo-box,.recv-box{width:100%;font-family:inherit;font-size:12.5px;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}
 .memo-box{resize:vertical;min-height:44px}
-.recv-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--soft)}
-.recv-row input{width:110px}
+.recv-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--soft);flex-wrap:wrap}
+.recv-row input{width:100px}
 .del-btn{background:none;border:1px solid var(--line);color:var(--rose);font-size:11.5px;font-family:inherit;border-radius:8px;padding:5px 10px;cursor:pointer;align-self:flex-start}
 .add-btn{margin-top:8px;width:100%;background:none;border:1.5px dashed var(--line);color:var(--soft);font-size:13px;font-family:inherit;font-weight:500;border-radius:12px;padding:11px;cursor:pointer}
 .add-btn:active{border-color:var(--sage);color:var(--sage)}
@@ -77,33 +100,8 @@ h1{font-family:'Gowun Batang',serif;font-size:34px;line-height:1.22;font-weight:
 .btn-cancel{background:none;border:1px solid var(--line);color:var(--soft)}
 .foot{margin-top:36px;text-align:center}
 .foot p{font-size:11px;color:var(--soft);line-height:1.7}
-.foot-tools{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+.foot-tools{display:flex;gap:8px;justify-content:center;margin-bottom:14px;flex-wrap:wrap}
 .tool-btn{background:none;border:1px solid var(--line);color:var(--soft);font-size:11.5px;font-family:inherit;border-radius:20px;padding:6px 13px;cursor:pointer}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-.week-line{font-size:13px;color:var(--pine);font-weight:700;margin:-8px 0 14px}
-.week-line small{color:var(--soft);font-weight:400;margin-left:6px}
-.upcoming{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.upcoming h3{font-family:'Gowun Batang',serif;font-size:15px;color:var(--pine);margin-bottom:8px}
-.upcoming ul{list-style:none;display:flex;flex-direction:column;gap:6px}
-.upcoming li{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;cursor:pointer;padding:4px 0}
-.upcoming .u-name{flex:1;font-weight:500}
-.upcoming .u-d{flex:none;font-size:11px;font-weight:700;border-radius:20px;padding:2px 8px;background:var(--paper);color:var(--pine)}
-.upcoming .u-d.hot{background:var(--rose);color:#fff}
-@media (prefers-color-scheme: dark){
-  :root{
-    --paper:#1E241F; --card:#2A322B; --ink:#E8E4D8; --soft:#9AA396;
-    --pine:#A8C5B0; --sage:#6FA381; --rose:#D98A96; --line:#3A423B; --gold:#E9C46A;
-  }
-  .ledger{background:#2F4437;color:#EDEAE0}
-  .link-btn{background:#3E5A48}
-  .memo-box,.recv-box{background:var(--card)}
-}
-.head-top{display:flex;justify-content:space-between;align-items:flex-start}
-.help-btn{flex:none;background:var(--card);border:1px solid var(--line);color:var(--pine);font-family:inherit;font-size:12px;font-weight:700;border-radius:20px;padding:6px 13px;cursor:pointer;margin-top:2px}
-.filter-row{display:flex;justify-content:flex-end;margin-top:14px}
-.filter-btn{background:none;border:1px solid var(--line);color:var(--soft);font-family:inherit;font-size:11.5px;border-radius:20px;padding:5px 12px;cursor:pointer}
-.filter-btn.on{background:var(--sage);border-color:var(--sage);color:#fff}
 .modal-bg{position:fixed;inset:0;background:rgba(30,36,31,.55);display:flex;align-items:flex-end;justify-content:center;z-index:50}
 .modal{background:var(--paper);width:100%;max-width:460px;max-height:86vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:22px 20px 30px}
 .modal h2{font-family:'Gowun Batang',serif;font-size:21px;color:var(--pine);margin-bottom:4px}
@@ -112,6 +110,18 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .m-sec h3{font-size:13.5px;color:var(--pine);margin-bottom:5px}
 .m-sec p{font-size:12.5px;line-height:1.7;color:var(--ink)}
 .m-close{width:100%;margin-top:10px;background:var(--pine);color:#fff;border:none;font-family:inherit;font-size:14px;font-weight:700;border-radius:11px;padding:13px;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#1E241F; --card:#2A322B; --ink:#E8E4D8; --soft:#9AA396;
+    --pine:#A8C5B0; --sage:#6FA381; --rose:#D98A96; --line:#3A423B; --gold:#E9C46A;
+  }
+  .ledger{background:#2F4437;color:#EDEAE0}
+  .tab.on{background:#3E5A48}
+  .link-btn{background:#3E5A48}
+  .memo-box,.recv-box{background:var(--card)}
+}
 </style>
 </head>
 <body>
@@ -120,7 +130,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
     <div class="head-top">
       <div>
         <p class="eyebrow">부산 사상구 · 첫째 아기</p>
-        <h1>우리 아기<br>지원금 수첩</h1>
+        <h1>우리 아기<br>임신·출산 수첩</h1>
       </div>
       <button class="help-btn" onclick="openGuide()">사용법</button>
     </div>
@@ -137,9 +147,15 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
       </div>
     </div>
 
-    <div class="ledger">
+    <div class="tabs">
+      <button class="tab" id="tab-money" onclick="setTab('money')">지원금</button>
+      <button class="tab" id="tab-check" onclick="setTab('check')">검진</button>
+      <button class="tab" id="tab-supply" onclick="setTab('supply')">준비물</button>
+    </div>
+
+    <div class="ledger" id="ledgerBox">
       <div class="ledger-row">
-        <span class="ledger-label">챙긴 일시금·바우처</span>
+        <span class="ledger-label" id="ledgerLabel">챙긴 일시금·바우처</span>
         <span class="ledger-amt"><b id="cashDone">0</b><small> / <span id="cashTotal">0</span>만원</small></span>
       </div>
       <div class="bar"><div class="bar-fill" id="barFill" style="width:0%"></div></div>
@@ -162,13 +178,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
   <div class="modal-bg" id="guideModal" style="display:none" onclick="if(event.target===this)closeGuide()">
     <div class="modal">
       <h2>사용법 안내</h2>
-      <p class="m-sub">이 수첩은 임신~출산 후까지 받을 수 있는 지원금을 놓치지 않도록 돕는 앱입니다.</p>
-      <div class="m-sec"><h3>1. 날짜부터 입력하세요</h3><p>상단 <b>출산예정일</b>을 입력하면 임신 주차와 각 항목의 신청 가능일·마감일(D-Day)이 자동 계산됩니다. 아기가 태어나면 <b>출생일</b>을 입력하세요 — 부모급여 60일 마감 등이 정확해집니다.</p></div>
-      <div class="m-sec"><h3>2. 체크와 상세보기</h3><p>왼쪽 네모를 누르면 완료 체크(완료 날짜 자동 기록), 항목 이름을 누르면 상세 설명이 펼쳐집니다. 펼친 화면에서 <b>신청처 바로가기 · 캘린더 등록 · 메모 · 실제 수령 금액</b>을 쓸 수 있습니다.</p></div>
-      <div class="m-sec"><h3>3. 다가오는 일정</h3><p>마감 30일 이내이거나 곧 신청 가능해지는 항목이 상단에 자동으로 모입니다. 빨간 배지는 서둘러야 하는 항목입니다.</p></div>
-      <div class="m-sec"><h3>4. 새 혜택은 직접 추가</h3><p>각 단계 맨 아래 <b>+ 항목 직접 추가</b>로 새로 알게 된 혜택을 넣을 수 있습니다. 금액을 입력하면 상단 합계에 자동 반영됩니다.</p></div>
-      <div class="m-sec"><h3>5. 남편과 공유 · 백업</h3><p>화면 맨 아래 <b>남편과 공유</b>를 누르면 현재 상태가 담긴 링크가 복사됩니다. 카톡으로 보내면 남편 폰에 그대로 옮겨집니다. 폰 교체 전에는 <b>파일로 백업</b>을 눌러 저장해두세요.</p></div>
-      <div class="m-sec"><h3>6. 궁금할 때</h3><p>사상구보건소 051-310-4846 · 아이사랑 1566-3232. 금액·조건은 신청 시점에 최종 확인하세요.</p></div>
+      <p class="m-sub">임신~출산 후까지 지원금·검진·준비물을 한 곳에서 관리하는 수첩입니다.</p>
+      <div class="m-sec"><h3>1. 날짜부터 입력하세요</h3><p>상단 <b>출산예정일</b>을 입력하면 임신 주차, 지원금 D-Day, 검진 시기가 모두 자동 계산됩니다. 출산 후에는 <b>출생일</b>을 입력하세요.</p></div>
+      <div class="m-sec"><h3>2. 탭 3개로 나뉩니다</h3><p><b>지원금</b>: 신청할 혜택 · <b>검진</b>: 주차별 산전검사 일정 · <b>준비물</b>: 출산용품 체크와 예산. 화면 위 "다가오는 일정"에는 지원금과 검진이 함께 모입니다.</p></div>
+      <div class="m-sec"><h3>3. 체크와 상세보기</h3><p>왼쪽 네모 = 완료 체크(날짜 자동 기록), 이름 누르면 상세 설명. 펼친 화면에서 바로가기 · 캘린더 등록 · 메모를 쓸 수 있습니다.</p></div>
+      <div class="m-sec"><h3>4. 준비물 예산</h3><p>준비물 항목을 펼쳐 <b>수량과 가격</b>을 입력하면 카테고리·전체 예산이 자동 합산됩니다. <b>바우처</b> 표시가 있는 품목은 첫만남이용권(200만원)으로 살 수 있습니다.</p></div>
+      <div class="m-sec"><h3>5. 새 항목은 직접 추가</h3><p>모든 목록 아래 <b>+ 항목 직접 추가</b>로 새로 알게 된 혜택·검사·용품을 넣을 수 있습니다.</p></div>
+      <div class="m-sec"><h3>6. 남편과 공유 · 백업</h3><p>맨 아래 <b>남편과 공유</b> = 현재 상태 링크 복사 → 카톡 전송. 폰 교체 전엔 <b>파일로 백업</b>. <b>캘린더 일괄 등록</b>은 기한 있는 항목 전체를 알림과 함께 캘린더에 넣습니다.</p></div>
+      <div class="m-sec"><h3>7. 궁금할 때</h3><p>사상구보건소 051-310-4846 · 아이사랑 1566-3232. 금액·검사 항목은 병원과 보건소에서 최종 확인하세요.</p></div>
       <button class="m-close" onclick="closeGuide()">시작하기</button>
     </div>
   </div>
@@ -186,13 +203,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
     </div>
     <input type="file" id="restoreInput" accept=".json" style="display:none" onchange="restoreFile(this)">
     <p>사상구보건소 051-310-4846 · 아이사랑 1566-3232</p>
-    <p>체크·메모·추가 항목은 이 기기에 자동 저장됩니다.<br>금액·기준은 신청 시점에 보건소에서 최종 확인하세요.</p>
+    <p>체크·메모·추가 항목은 이 기기에 자동 저장됩니다.<br>금액·기준은 신청 시점에 보건소·병원에서 최종 확인하세요.</p>
   </footer>
 </div>
 
 <script>
-/* ─── 기본 데이터: 부산 사상구 · 시험관 단태아 · 외벌이 기준 ───
-   due: {base:'week'|'edd'|'birth', week/days, dir:'from'(부터 가능)|'until'(까지 마감)} */
+/* ═══ 데이터 ═══ */
 const LINKS = {
   bokjiro: { label:"복지로 열기", url:"https://www.bokjiro.go.kr" },
   gov24:   { label:"정부24 열기", url:"https://www.gov.kr" },
@@ -200,6 +216,7 @@ const LINKS = {
   kepco:   { label:"한전 온라인", url:"https://online.kepco.co.kr" }
 };
 
+/* 지원금 (기존 v4와 동일 — 체크 기록 호환) */
 const PHASES = [
   { id:"now", label:"지금 · 임신 중", sub:"임신확인서 발급 완료 상태에서 바로 진행", items:[
     { id:"voucher", name:"임신·출산 진료비 바우처", amount:100, where:"국민행복카드 (카드사·복지로)", when:"지금 바로", links:["bokjiro"], detail:"단태아 100만원. 병원·약국 진료비 결제에 사용, 출산 후 2년까지 사용 가능. 임신확인서로 신청." },
@@ -232,26 +249,100 @@ const PHASES = [
   ]}
 ];
 
+/* 검진 — 표준 산전검사 일정 (만 40세 기준 권장사항 반영) */
+const CHECK_PHASES = [
+  { id:"ck_early", label:"초기 (~13주)", sub:"검진 주기: 28주까지 4주 간격이 표준", items:[
+    { id:"ck_grad", name:"난임병원 졸업 → 산부인과 등록", where:"난임병원 · 산부인과", when:"보통 8~10주", due:{base:"week",week:9,dir:"from"}, detail:"난임병원에서 심장박동 확인 후 졸업 시기를 안내해줍니다. 분만할 산부인과(분만병원 여부 확인)를 미리 알아보고 첫 진료 예약. 진료의뢰서·시술기록 받아가면 좋음." },
+    { id:"ck_initial", name:"초기 산전검사 (혈액·소변 등)", where:"산부인과 · 보건소", when:"등록 직후 ~12주", due:{base:"week",week:12,dir:"until"}, detail:"빈혈·혈액형·풍진·간염·매독·에이즈·소변검사 등 기본 세트. 사상구보건소에서 등록 임산부 대상 무료 검사 항목이 있으니 병원 검사 전에 보건소에 먼저 문의하면 비용 절약." },
+    { id:"ck_nt", name:"1차 기형아 검사 (NT 초음파)", where:"산부인과", when:"11~13주", due:{base:"week",week:13,dir:"until"}, detail:"목덜미투명대(NT) 초음파 + 혈액검사. 시기를 놓치면 못 하는 검사라 산부인과 등록 시 바로 일정 잡기." },
+    { id:"ck_nipt", name:"니프티(NIPT) 검사 여부 결정", where:"산부인과", when:"10주 이후 (선택)", due:{base:"week",week:10,dir:"from"}, detail:"태아 DNA 선별검사. 만 35세 이상 임신에서 흔히 권장되며 비급여(병원별 수십만원대, 편차 큼). 의사와 상담 후 NT결과와 조합해 결정. 메모란에 병원 견적 기록해두면 비교에 좋음." }
+  ]},
+  { id:"ck_mid", label:"중기 (14~27주)", sub:"컨디션이 가장 안정적인 시기 — 검사 몰아서 진행", items:[
+    { id:"ck_quad", name:"2차 기형아 검사 (쿼드/통합)", where:"산부인과", when:"15~20주", due:{base:"week",week:20,dir:"until"}, detail:"혈액검사. 1차 결과와 통합 판정하는 병원이 많음. 니프티를 했다면 생략 여부를 의사와 상담." },
+    { id:"ck_amnio", name:"양수검사 여부 상담 (해당 시)", where:"산부인과", when:"15~20주 (선택)", due:{base:"week",week:20,dir:"until"}, detail:"만 35세 이상이거나 선별검사 고위험 판정 시 상담 대상. 확진검사이며 비용·시술 위험을 의사와 충분히 상담 후 결정." },
+    { id:"ck_detail", name:"정밀 초음파", where:"산부인과", when:"20~24주", due:{base:"week",week:24,dir:"until"}, detail:"태아 장기·구조를 자세히 보는 초음파. 예약이 밀리는 검사라 미리 잡기. 임신·출산 바우처로 결제 가능." },
+    { id:"ck_gdm", name:"임신성 당뇨 + 빈혈 검사", where:"산부인과", when:"24~28주", due:{base:"week",week:28,dir:"until"}, detail:"당 용액 마시고 1시간 후 채혈. 만 40세는 임신성 당뇨 위험이 상대적으로 높아 빼먹지 말 것. 검사 전 안내(공복 여부 등) 병원 확인." }
+  ]},
+  { id:"ck_late", label:"후기 (28주~)", sub:"28~36주 2주 간격, 36주부터 매주 검진이 표준", items:[
+    { id:"ck_tdap", name:"백일해(Tdap) 접종", where:"산부인과 · 보건소", when:"27~36주", due:{base:"week",week:36,dir:"until"}, detail:"신생아 보호를 위한 접종. 같이 지낼 남편·가족도 접종 권장. 보건소 지원 여부 문의." },
+    { id:"ck_flu", name:"독감 접종 (시즌 해당 시)", where:"산부인과 · 보건소", when:"10~11월경", detail:"임산부는 국가 무료접종 대상. 겨울 출산이라 시즌이 겹치면 꼭 접종." },
+    { id:"ck_final", name:"막달 검사", where:"산부인과", when:"34~36주", due:{base:"week",week:34,dir:"from"}, detail:"분만 전 종합검사(혈액·심전도·흉부X선 등). 분만 방식·마취 상담도 이 시기에." },
+    { id:"ck_nst", name:"태동검사(NST) 시작", where:"산부인과", when:"36주~", due:{base:"week",week:36,dir:"from"}, detail:"태아 심박·태동 모니터링. 36주부터 매주 검진과 함께 진행." },
+    { id:"ck_bag", name:"출산 가방 싸기", where:"집", when:"36주 전까지", due:{base:"week",week:36,dir:"until"}, detail:"산모수첩·신분증·산모패드·아기 배냇저고리·속싸개·퇴원복 등. 준비물 탭과 함께 확인." }
+  ]}
+];
+
+/* 준비물 — req: 필수여부, used: 중고OK, vou: 첫만남이용권 사용 가능 */
+const SUPPLY_PHASES = [
+  { id:"sp_feed", label:"수유용품", items:[
+    { id:"sp_bottle", name:"젖병 (2~4개)", req:1, vou:1, detail:"처음엔 소량만. 아기마다 맞는 젖꼭지가 달라 대량 구매 금지." },
+    { id:"sp_brush", name:"젖병솔·세정제", req:1, vou:1 },
+    { id:"sp_formula", name:"분유 (소량)", req:1, vou:1, detail:"모유 계획이어도 비상용 1통. 병원에서 먹인 분유와 같은 걸로 시작하는 경우가 많아 출산 후 구매도 방법." },
+    { id:"sp_sterile", name:"젖병 소독기", used:1, vou:1, detail:"열탕 소독으로 대체 가능해 선택. 중고 많음." },
+    { id:"sp_pillow", name:"수유쿠션", used:1, vou:1 },
+    { id:"sp_pumpnote", name:"유축기 — 사지 말 것", detail:"사상구보건소 3주 무료 대여 + 필요 시 그때 구매. 미리 사두면 후회하는 대표 품목." }
+  ]},
+  { id:"sp_diaper", label:"기저귀·위생", items:[
+    { id:"sp_dp", name:"신생아 기저귀 (1~2팩)", req:1, vou:1, detail:"아기 피부 반응 보고 브랜드 정하기. 신생아 사이즈는 금방 지나가서 소량만." },
+    { id:"sp_wipe", name:"물티슈", req:1, vou:1 },
+    { id:"sp_cream", name:"기저귀 크림", req:1, vou:1 },
+    { id:"sp_thermo", name:"체온계", req:1, detail:"부산시 출산용품 세트에 체온계 옵션이 있음 — 받으면 구매 불필요. 지원금 탭 확인." },
+    { id:"sp_nail", name:"아기 손톱가위 세트", req:1, vou:1 },
+    { id:"sp_laundry", name:"아기 세제", req:1, vou:1, detail:"출산 전 아기 옷 미리 세탁(태지 아님, 새 옷 화학물질 제거)용." }
+  ]},
+  { id:"sp_cloth", label:"의류", items:[
+    { id:"sp_baenet", name:"배냇저고리 (3~5벌)", req:1, used:1, vou:1, detail:"산후조리원·병원에서 주는 경우 많아 개수 확인 후 구매." },
+    { id:"sp_inner", name:"내의·바디수트", req:1, used:1, vou:1, detail:"부산시 출산용품 세트에 내의 옵션 있음." },
+    { id:"sp_swaddle", name:"속싸개·스와들 (2~3개)", req:1, used:1, vou:1 },
+    { id:"sp_blanket", name:"겉싸개 (1개)", req:1, used:1, vou:1, detail:"2월 말 출산 예정이라 두꺼운 것 1개 필요. 카시트 이동 시에도 사용." },
+    { id:"sp_hat", name:"모자·손싸개·발싸개", req:1, vou:1 }
+  ]},
+  { id:"sp_bed", label:"침구·환경", items:[
+    { id:"sp_crib", name:"아기침대 또는 요", used:1, vou:1, detail:"침대는 대표적 중고 추천 품목. 바닥 요로 시작하는 집도 많음." },
+    { id:"sp_mat", name:"방수요 (2개)", req:1, vou:1 },
+    { id:"sp_humid", name:"온습도계·가습기", used:1, detail:"겨울 출산이라 가습기는 있으면 좋음. 기존 것 활용 가능." }
+  ]},
+  { id:"sp_bath", label:"목욕·스킨케어", items:[
+    { id:"sp_tub", name:"아기 욕조", req:1, used:1, vou:1 },
+    { id:"sp_towel", name:"목욕 타월·손수건 (10장+)", req:1, vou:1, detail:"손수건은 수유·목욕·침닦기 등 만능이라 넉넉히." },
+    { id:"sp_wash", name:"아기 워시·로션", req:1, vou:1, detail:"로션은 부산시 출산용품 세트 옵션에 있음." }
+  ]},
+  { id:"sp_out", label:"외출용품", items:[
+    { id:"sp_carseat", name:"카시트", req:1, vou:1, detail:"퇴원하는 날부터 법적 의무. 중고는 사고이력 확인이 어려워 신품 권장 — 첫만남이용권 사용의 대표 품목." },
+    { id:"sp_stroller", name:"유모차", used:1, vou:1, detail:"신생아 시기엔 사용 빈도 낮음. 디럭스는 중고가 합리적." },
+    { id:"sp_carrier", name:"아기띠", used:1, vou:1, detail:"100일 전후부터 본격 사용이라 출산 후 구매도 늦지 않음." }
+  ]},
+  { id:"sp_mom", label:"산모용품", items:[
+    { id:"sp_pad", name:"산모패드", req:1, detail:"출산 가방 필수품. 병원 제공분 확인." },
+    { id:"sp_bra", name:"수유브라·수유패드", req:1 },
+    { id:"sp_belt", name:"복대 (제왕절개 대비)", detail:"분만 방식 정해진 후 준비해도 됨." },
+    { id:"sp_ironnote", name:"철분제 — 사지 말 것", detail:"16주부터 사상구보건소 무료 지원(5개월분). 지원금 탭 확인." }
+  ]}
+];
+
+const TABS = {
+  money:  { phases: PHASES, addPlaceholder:"항목 이름 (예: 임산부 친환경농산물 꾸러미)" },
+  check:  { phases: CHECK_PHASES, addPlaceholder:"항목 이름 (예: 병원 지정 추가 검사)" },
+  supply: { phases: SUPPLY_PHASES, addPlaceholder:"항목 이름 (예: 아기 세탁조 클리너)" }
+};
+
 const KEY = "busan-baby-checklist-v1";
-let state = { checked:{}, checkedDates:{}, custom:{}, notes:{}, received:{}, edd:"", birth:"", seenGuide:false, hideDone:false };
+let state = { checked:{}, checkedDates:{}, custom:{}, notes:{}, received:{}, qty:{}, price:{}, edd:"", birth:"", seenGuide:false, hideDone:false, tab:"money" };
 let expanded = null;
 let addingPhase = null;
 
-/* ─── 저장/불러오기 (v1 데이터 호환) ─── */
+/* ═══ 저장/불러오기 (v1~v4 데이터 호환) ═══ */
 function load(){
   try{
     const raw = localStorage.getItem(KEY);
     if(raw){
       const p = JSON.parse(raw);
-      state.checked = p.checked||{};
-      state.checkedDates = p.checkedDates||{};
-      state.custom = p.custom||{};
-      state.notes = p.notes||{};
-      state.received = p.received||{};
-      state.edd = p.edd||"";
-      state.birth = p.birth||"";
-      state.seenGuide = !!p.seenGuide;
-      state.hideDone = !!p.hideDone;
+      state.checked=p.checked||{}; state.checkedDates=p.checkedDates||{};
+      state.custom=p.custom||{}; state.notes=p.notes||{}; state.received=p.received||{};
+      state.qty=p.qty||{}; state.price=p.price||{};
+      state.edd=p.edd||""; state.birth=p.birth||"";
+      state.seenGuide=!!p.seenGuide; state.hideDone=!!p.hideDone;
+      state.tab=p.tab||"money";
     }
   }catch(e){}
 }
@@ -259,85 +350,21 @@ function save(){
   try{ localStorage.setItem(KEY, JSON.stringify(state)); }
   catch(e){ alert("저장에 실패했습니다. 브라우저 저장 공간을 확인해주세요."); }
 }
-
-/* ─── 백업 ─── */
-function backupData(){
-  const json = JSON.stringify(state);
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(json).then(
-      ()=>alert("백업 데이터가 복사되었습니다.\n메모장·카톡 나에게 보내기 등에 붙여넣어 보관하세요."),
-      ()=>prompt("아래 내용을 복사해 보관하세요:", json)
-    );
-  }else{ prompt("아래 내용을 복사해 보관하세요:", json); }
-}
-function restoreData(){
-  const raw = prompt("백업 데이터를 붙여넣으세요:");
-  if(!raw) return;
-  try{
-    const p = JSON.parse(raw);
-    if(typeof p !== "object" || !p) throw 0;
-    state.checked=p.checked||{}; state.checkedDates=p.checkedDates||{};
-    state.custom=p.custom||{}; state.notes=p.notes||{};
-    state.received=p.received||{}; state.edd=p.edd||""; state.birth=p.birth||"";
-    save(); syncDateInputs(); render();
-    alert("복원되었습니다.");
-  }catch(e){ alert("데이터 형식이 올바르지 않습니다."); }
+function applyImported(p){
+  state.checked=p.checked||{}; state.checkedDates=p.checkedDates||{};
+  state.custom=p.custom||{}; state.notes=p.notes||{}; state.received=p.received||{};
+  state.qty=p.qty||{}; state.price=p.price||{};
+  state.edd=p.edd||""; state.birth=p.birth||"";
+  state.seenGuide=!!p.seenGuide; state.hideDone=!!p.hideDone;
+  state.tab=p.tab||"money";
 }
 
-/* ─── 날짜 계산 ─── */
-function setDate(field, value){ state[field]=value; save(); render(); }
-function syncDateInputs(){
-  document.getElementById("edd").value = state.edd||"";
-  document.getElementById("birth").value = state.birth||"";
-}
-function parseD(s){ if(!s) return null; const d=new Date(s+"T00:00:00"); return isNaN(d)?null:d; }
-function calcDue(item){
-  if(!item.due) return null;
-  const edd=parseD(state.edd), birth=parseD(state.birth), r=item.due;
-  let d=null;
-  if(r.base==="week"){ if(!edd) return null; d=new Date(edd); d.setDate(d.getDate()-(40-r.week)*7); }
-  else if(r.base==="edd"){ if(!edd) return null; d=new Date(edd); d.setDate(d.getDate()+r.days); }
-  else if(r.base==="birth"){ if(!birth) return null; d=new Date(birth); d.setDate(d.getDate()+r.days); }
-  return d;
-}
-function daysTo(d){
-  const t=new Date(); t.setHours(0,0,0,0);
-  return Math.round((d-t)/86400000);
-}
-function fmtMD(d){ return (d.getMonth()+1)+"/"+d.getDate(); }
-function fmtDot(iso){ const d=parseD(iso); return d?(d.getMonth()+1)+"/"+d.getDate():""; }
-
-/* ─── 캘린더(.ics) 내보내기 ─── */
-function icsDate(d){
-  const p=(n)=>String(n).padStart(2,"0");
-  return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate());
-}
-function addToCalendar(itemId){
-  const item = allItems().find(i=>i.id===itemId);
-  const due = calcDue(item);
-  if(!item || !due){ alert("예정일 또는 출생일을 먼저 입력해주세요."); return; }
-  const end=new Date(due); end.setDate(end.getDate()+1);
-  const title=(item.due.dir==="until"?"[마감] ":"[가능일] ")+item.name;
-  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//babycheck//KR","BEGIN:VEVENT",
-    "UID:"+itemId+"@babycheck","DTSTAMP:"+icsDate(new Date())+"T000000Z",
-    "DTSTART;VALUE=DATE:"+icsDate(due),"DTEND;VALUE=DATE:"+icsDate(end),
-    "SUMMARY:"+title.replace(/,/g,"\\,"),
-    "DESCRIPTION:"+(item.detail||"").replace(/,/g,"\\,").replace(/\n/g,"\\n"),
-    "BEGIN:VALARM","TRIGGER:-P3D","ACTION:DISPLAY","DESCRIPTION:"+title,"END:VALARM",
-    "END:VEVENT","END:VCALENDAR"].join("\r\n");
-  const blob=new Blob([ics],{type:"text/calendar"});
-  const a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);
-  a.download=item.name.replace(/[\\/:*?"<>|]/g,"")+".ics";
-  document.body.appendChild(a); a.click(); a.remove();
-}
-
-/* ─── 공유 링크 (남편 폰으로 상태 전송) ─── */
+/* ═══ 공유 링크 ═══ */
 function encState(){ return btoa(unescape(encodeURIComponent(JSON.stringify(state)))); }
 function decState(s){ return JSON.parse(decodeURIComponent(escape(atob(s)))); }
 function shareLink(){
   const url = location.origin + location.pathname + "#share=" + encState();
-  const done = ()=>alert("공유 링크가 복사되었습니다.\n카톡 등으로 남편에게 보내면, 링크를 여는 순간 현재 체크 상태가 그대로 옮겨집니다.");
+  const done = ()=>alert("공유 링크가 복사되었습니다.\n카톡 등으로 남편에게 보내면, 링크를 여는 순간 현재 상태가 그대로 옮겨집니다.");
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(url).then(done, ()=>prompt("아래 링크를 복사해 전달하세요:", url));
   }else{ prompt("아래 링크를 복사해 전달하세요:", url); }
@@ -346,17 +373,14 @@ function checkShareImport(){
   if(location.hash.indexOf("#share=")!==0) return;
   try{
     const p = decState(location.hash.slice(7));
-    if(confirm("공유받은 체크 상태를 불러올까요?\n(이 기기의 기존 기록을 덮어씁니다)")){
-      state.checked=p.checked||{}; state.checkedDates=p.checkedDates||{};
-      state.custom=p.custom||{}; state.notes=p.notes||{};
-      state.received=p.received||{}; state.edd=p.edd||""; state.birth=p.birth||"";
-      save();
+    if(confirm("공유받은 상태를 불러올까요?\n(이 기기의 기존 기록을 덮어씁니다)")){
+      applyImported(p); save();
     }
   }catch(e){ alert("공유 링크 데이터를 읽지 못했습니다."); }
   history.replaceState(null,"",location.pathname);
 }
 
-/* ─── 파일 백업/복원 ─── */
+/* ═══ 파일/텍스트 백업 ═══ */
 function backupFile(){
   const blob = new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
   const a = document.createElement("a");
@@ -371,75 +395,60 @@ function restoreFile(input){
   r.onload = ()=>{
     try{
       const p = JSON.parse(r.result);
-      if(typeof p !== "object" || !p) throw 0;
-      state.checked=p.checked||{}; state.checkedDates=p.checkedDates||{};
-      state.custom=p.custom||{}; state.notes=p.notes||{};
-      state.received=p.received||{}; state.edd=p.edd||""; state.birth=p.birth||"";
-      save(); syncDateInputs(); render();
+      if(typeof p!=="object"||!p) throw 0;
+      applyImported(p); save(); syncDateInputs(); render();
       alert("복원되었습니다.");
     }catch(e){ alert("백업 파일 형식이 올바르지 않습니다."); }
-    input.value = "";
+    input.value="";
   };
   r.readAsText(f);
 }
-
-/* ─── 임신 주차 / 생후 일수 ─── */
-function renderWeekLine(){
-  const el = document.getElementById("weekLine");
-  const birth = parseD(state.birth), edd = parseD(state.edd);
-  if(birth){
-    const n = -daysTo(birth);
-    if(n>=0){ el.style.display="block"; el.innerHTML = "생후 <b>"+n+"일</b><small>"+(Math.floor(n/7)>0?Math.floor(n/7)+"주 "+(n%7)+"일":"")+"</small>"; return; }
-  }
-  if(edd){
-    const dp = 280 - daysTo(edd);
-    if(dp>=0 && dp<=294){
-      el.style.display="block";
-      el.innerHTML = "오늘 임신 <b>"+Math.floor(dp/7)+"주 "+(dp%7)+"일</b><small>예정일까지 D-"+daysTo(edd)+"</small>";
-      return;
-    }
-  }
-  el.style.display="none";
+function backupData(){
+  const json = JSON.stringify(state);
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(json).then(
+      ()=>alert("백업 데이터가 복사되었습니다.\n메모장·카톡 나에게 보내기 등에 붙여넣어 보관하세요."),
+      ()=>prompt("아래 내용을 복사해 보관하세요:", json)
+    );
+  }else{ prompt("아래 내용을 복사해 보관하세요:", json); }
+}
+function restoreData(){
+  const raw = prompt("백업 데이터를 붙여넣으세요:");
+  if(!raw) return;
+  try{
+    const p = JSON.parse(raw);
+    if(typeof p!=="object"||!p) throw 0;
+    applyImported(p); save(); syncDateInputs(); render();
+    alert("복원되었습니다.");
+  }catch(e){ alert("데이터 형식이 올바르지 않습니다."); }
 }
 
-/* ─── 다가오는 일정 요약 ─── */
-function goItem(id){
-  expanded = id; render();
-  const el = document.getElementById("card-"+id);
-  if(el) el.scrollIntoView({behavior:"smooth", block:"center"});
+/* ═══ 날짜 계산 ═══ */
+function setDate(field, value){ state[field]=value; save(); render(); }
+function syncDateInputs(){
+  document.getElementById("edd").value = state.edd||"";
+  document.getElementById("birth").value = state.birth||"";
 }
-function renderUpcoming(){
-  const box = document.getElementById("upcoming");
-  const rows = [];
-  allItems().forEach(item=>{
-    if(state.checked[item.id]) return;
-    const due = calcDue(item); if(!due) return;
-    const n = daysTo(due), dir = item.due.dir;
-    if(dir==="until" && n>=0 && n<=30) rows.push({item, n, text:fmtMD(due)+" 마감 D-"+n, hot:n<=21});
-    else if(dir==="from" && n>=0 && n<=14) rows.push({item, n:n+100, text:fmtMD(due)+"부터 가능", hot:false});
-    else if(dir==="from" && n<0 && n>=-14) rows.push({item, n:n+200, text:"지금 가능", hot:false});
-  });
-  if(!rows.length){ box.style.display="none"; return; }
-  rows.sort((a,b)=>a.n-b.n);
-  box.style.display="block";
-  document.getElementById("upcomingList").innerHTML = rows.map(r=>
-    `<li onclick="goItem('${r.item.id}')">
-      <span class="u-name">${esc(r.item.name)}</span>
-      <span class="u-d ${r.hot?"hot":""}">${r.text}</span>
-    </li>`).join("");
+function parseD(s){ if(!s) return null; const d=new Date(s+"T00:00:00"); return isNaN(d)?null:d; }
+function calcDue(item){
+  if(!item||!item.due) return null;
+  const edd=parseD(state.edd), birth=parseD(state.birth), r=item.due;
+  let d=null;
+  if(r.base==="week"){ if(!edd) return null; d=new Date(edd); d.setDate(d.getDate()-(40-r.week)*7); }
+  else if(r.base==="edd"){ if(!edd) return null; d=new Date(edd); d.setDate(d.getDate()+r.days); }
+  else if(r.base==="birth"){ if(!birth) return null; d=new Date(birth); d.setDate(d.getDate()+r.days); }
+  return d;
+}
+function daysTo(d){ const t=new Date(); t.setHours(0,0,0,0); return Math.round((d-t)/86400000); }
+function fmtMD(d){ return (d.getMonth()+1)+"/"+d.getDate(); }
+function fmtDot(iso){ const d=parseD(iso); return d?(d.getMonth()+1)+"/"+d.getDate():""; }
+function todayISO(){
+  const d=new Date(), p=(n)=>String(n).padStart(2,"0");
+  return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());
 }
 
-/* ─── 사용법 안내 (첫 실행 시 자동 표시) ─── */
-function openGuide(){ document.getElementById("guideModal").style.display="flex"; }
-function closeGuide(){
-  document.getElementById("guideModal").style.display="none";
-  if(!state.seenGuide){ state.seenGuide=true; save(); }
-}
-
-/* ─── 완료 항목 숨기기 ─── */
-function toggleHideDone(){ state.hideDone=!state.hideDone; save(); render(); }
-
-/* ─── 캘린더 일괄 등록 ─── */
+/* ═══ 캘린더(.ics) ═══ */
+function icsDate(d){ const p=(n)=>String(n).padStart(2,"0"); return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate()); }
 function icsEvent(item, due){
   const end=new Date(due); end.setDate(end.getDate()+1);
   const title=(item.due.dir==="until"?"[마감] ":"[가능일] ")+item.name;
@@ -450,31 +459,50 @@ function icsEvent(item, due){
     "BEGIN:VALARM","TRIGGER:-P3D","ACTION:DISPLAY","DESCRIPTION:"+title,"END:VALARM",
     "END:VEVENT"].join("\r\n");
 }
+function downloadIcs(events, filename){
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//babycheck//KR",...events,"END:VCALENDAR"].join("\r\n");
+  const blob=new Blob([ics],{type:"text/calendar"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download=filename;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+function addToCalendar(itemId){
+  const item=findItem(itemId), due=calcDue(item);
+  if(!item||!due){ alert("예정일 또는 출생일을 먼저 입력해주세요."); return; }
+  downloadIcs([icsEvent(item,due)], item.name.replace(/[\\/:*?"<>|]/g,"")+".ics");
+}
 function exportAllCalendar(){
   const events=[];
-  allItems().forEach(item=>{
+  datedItems().forEach(item=>{
     if(state.checked[item.id]) return;
     const due=calcDue(item);
     if(due && daysTo(due)>=0) events.push(icsEvent(item,due));
   });
   if(!events.length){ alert("등록할 일정이 없습니다.\n출산예정일(또는 출생일)을 먼저 입력했는지 확인해주세요."); return; }
-  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//babycheck//KR",...events,"END:VCALENDAR"].join("\r\n");
-  const blob=new Blob([ics],{type:"text/calendar"});
-  const a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);
-  a.download="아기수첩_전체일정.ics";
-  document.body.appendChild(a); a.click(); a.remove();
-  alert(events.length+"개 일정 파일이 저장되었습니다.\n파일을 열면 구글 캘린더에 3일 전 알림과 함께 등록됩니다.");
+  downloadIcs(events, "아기수첩_전체일정.ics");
+  alert(events.length+"개 일정 파일이 저장되었습니다.\n파일을 열면 캘린더에 3일 전 알림과 함께 등록됩니다.");
 }
 
-/* ─── 항목 조작 ─── */
-function allItems(){
-  return PHASES.flatMap(p => [...p.items, ...(state.custom[p.id]||[])]);
+/* ═══ 항목 탐색 ═══ */
+function phaseList(phase){ return [...phase.items, ...(state.custom[phase.id]||[])]; }
+function tabItems(tabId){ return TABS[tabId].phases.flatMap(phaseList); }
+function datedItems(){ return [...tabItems("money"), ...tabItems("check")]; }
+function findItem(id){
+  for(const t in TABS){ const f=tabItems(t).find(i=>i.id===id); if(f) return f; }
+  return null;
 }
-function todayISO(){
-  const d=new Date(), p=(n)=>String(n).padStart(2,"0");
-  return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());
+function findTabOfPhase(phaseId){
+  for(const t in TABS){ if(TABS[t].phases.some(p=>p.id===phaseId)) return t; }
+  return state.tab;
 }
+function findTabOfItem(id){
+  for(const t in TABS){ if(tabItems(t).some(i=>i.id===id)) return t; }
+  return state.tab;
+}
+
+/* ═══ 조작 ═══ */
+function setTab(t){ state.tab=t; expanded=null; addingPhase=null; save(); render(); }
 function toggle(id){
   state.checked[id]=!state.checked[id];
   if(state.checked[id]) state.checkedDates[id]=todayISO();
@@ -482,11 +510,34 @@ function toggle(id){
   save(); render();
 }
 function toggleExpand(id){ expanded=(expanded===id)?null:id; render(); }
-function setNote(id, v){ state.notes[id]=v.trim(); if(!state.notes[id]) delete state.notes[id]; save(); }
-function setReceived(id, v){
+function setNote(id,v){ state.notes[id]=v.trim(); if(!state.notes[id]) delete state.notes[id]; save(); }
+function setReceived(id,v){
   const n=parseInt(v,10);
   if(isNaN(n)||n<=0) delete state.received[id]; else state.received[id]=n;
   save(); render();
+}
+function setQty(id,v){
+  const n=parseInt(v,10);
+  if(isNaN(n)||n<=0) delete state.qty[id]; else state.qty[id]=n;
+  save(); render();
+}
+function setPrice(id,v){
+  const n=parseInt(v,10);
+  if(isNaN(n)||n<0) delete state.price[id]; else state.price[id]=n;
+  save(); render();
+}
+function toggleHideDone(){ state.hideDone=!state.hideDone; save(); render(); }
+function openGuide(){ document.getElementById("guideModal").style.display="flex"; }
+function closeGuide(){
+  document.getElementById("guideModal").style.display="none";
+  if(!state.seenGuide){ state.seenGuide=true; save(); }
+}
+function goItem(id){
+  const t=findTabOfItem(id);
+  if(t!==state.tab){ state.tab=t; save(); }
+  expanded=id; render();
+  const el=document.getElementById("card-"+id);
+  if(el) el.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function openAdd(phaseId){ addingPhase=phaseId; render();
   const el=document.getElementById("add-name"); if(el) el.focus();
@@ -495,34 +546,73 @@ function cancelAdd(){ addingPhase=null; render(); }
 function saveAdd(phaseId){
   const name=document.getElementById("add-name").value.trim();
   if(!name){ alert("항목 이름을 입력해주세요."); return; }
-  const amountRaw=document.getElementById("add-amount").value.trim();
+  const tab=findTabOfPhase(phaseId);
+  const amountRaw=(document.getElementById("add-amount")||{value:""}).value.trim();
   const amount=amountRaw?parseInt(amountRaw,10):0;
   const item={
     id:"c_"+Date.now(), name,
-    amount:(isNaN(amount)||amount<=0)?0:amount,
-    where:document.getElementById("add-where").value.trim()||"직접 확인",
-    when:document.getElementById("add-when").value.trim()||"-",
-    detail:document.getElementById("add-detail").value.trim()||"직접 추가한 항목입니다.",
+    where:(document.getElementById("add-where")||{value:""}).value.trim()||"직접 확인",
+    when:(document.getElementById("add-when")||{value:""}).value.trim()||"-",
+    detail:(document.getElementById("add-detail")||{value:""}).value.trim()||"직접 추가한 항목입니다.",
     custom:true
   };
+  if(tab==="money" && !isNaN(amount) && amount>0) item.amount=amount;
   if(!state.custom[phaseId]) state.custom[phaseId]=[];
   state.custom[phaseId].push(item);
   addingPhase=null; save(); render();
 }
-function removeCustom(phaseId, itemId){
+function removeCustom(phaseId,itemId){
   if(!confirm("이 항목을 삭제할까요?")) return;
   state.custom[phaseId]=(state.custom[phaseId]||[]).filter(i=>i.id!==itemId);
-  delete state.checked[itemId]; delete state.checkedDates[itemId];
-  delete state.notes[itemId]; delete state.received[itemId];
+  ["checked","checkedDates","notes","received","qty","price"].forEach(k=>delete state[k][itemId]);
   save(); render();
 }
 
-/* ─── 렌더 ─── */
+/* ═══ 렌더 ═══ */
 function esc(s){ return String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
-function ddayBadge(item, isDone){
+function renderWeekLine(){
+  const el=document.getElementById("weekLine");
+  const birth=parseD(state.birth), edd=parseD(state.edd);
+  if(birth){
+    const n=-daysTo(birth);
+    if(n>=0){ el.style.display="block"; el.innerHTML="생후 <b>"+n+"일</b><small>"+(Math.floor(n/7)>0?Math.floor(n/7)+"주 "+(n%7)+"일":"")+"</small>"; return; }
+  }
+  if(edd){
+    const dp=280-daysTo(edd);
+    if(dp>=0 && dp<=294){
+      el.style.display="block";
+      el.innerHTML="오늘 임신 <b>"+Math.floor(dp/7)+"주 "+(dp%7)+"일</b><small>예정일까지 D-"+daysTo(edd)+"</small>";
+      return;
+    }
+  }
+  el.style.display="none";
+}
+
+function renderUpcoming(){
+  const box=document.getElementById("upcoming");
+  const rows=[];
+  datedItems().forEach(item=>{
+    if(state.checked[item.id]) return;
+    const due=calcDue(item); if(!due) return;
+    const n=daysTo(due), dir=item.due.dir;
+    if(dir==="until" && n>=0 && n<=30) rows.push({item,n,text:fmtMD(due)+" 마감 D-"+n,hot:n<=21});
+    else if(dir==="from" && n>=0 && n<=14) rows.push({item,n:n+100,text:fmtMD(due)+"부터 가능",hot:false});
+    else if(dir==="from" && n<0 && n>=-14) rows.push({item,n:n+200,text:"지금 가능",hot:false});
+  });
+  if(!rows.length){ box.style.display="none"; return; }
+  rows.sort((a,b)=>a.n-b.n);
+  box.style.display="block";
+  document.getElementById("upcomingList").innerHTML=rows.map(r=>
+    `<li onclick="goItem('${r.item.id}')">
+      <span class="u-name">${esc(r.item.name)}</span>
+      <span class="u-d ${r.hot?"hot":""}">${r.text}</span>
+    </li>`).join("");
+}
+
+function ddayBadge(item,isDone){
   const due=calcDue(item);
-  if(!due) return {html:"", urgent:false};
+  if(!due) return {html:"",urgent:false};
   const n=daysTo(due), dir=item.due.dir;
   let text="", hot=false;
   if(dir==="until"){
@@ -531,88 +621,153 @@ function ddayBadge(item, isDone){
   }else{
     text=(n>0)?fmtMD(due)+"부터 (D-"+n+")":"지금 가능";
   }
-  return { html:`<em class="dday ${hot?"hot":""}">${text}</em>`, urgent:hot };
+  return {html:`<em class="dday ${hot?"hot":""}">${text}</em>`, urgent:hot};
+}
+
+function supplyTags(item){
+  let t="";
+  if(item.req) t+='<em class="tg tg-req">필수</em>'; else if(!item.custom) t+='<em class="tg tg-opt">선택</em>';
+  if(item.used) t+='<em class="tg tg-used">중고OK</em>';
+  if(item.vou) t+='<em class="tg tg-vou">바우처</em>';
+  return t;
+}
+
+function renderLedger(){
+  const box=document.getElementById("ledgerBox");
+  const label=document.getElementById("ledgerLabel");
+  const realEl=document.getElementById("ledgerReal");
+  if(state.tab==="money"){
+    const items=tabItems("money");
+    const cashTotal=items.reduce((s,i)=>s+(i.amount||0),0);
+    const cashDone=items.reduce((s,i)=>s+((state.checked[i.id]&&i.amount)?i.amount:0),0);
+    const doneCount=items.filter(i=>state.checked[i.id]).length;
+    const realSum=Object.values(state.received).reduce((s,n)=>s+n,0);
+    label.textContent="챙긴 일시금·바우처";
+    document.getElementById("cashDone").textContent=cashDone;
+    document.getElementById("cashTotal").textContent=cashTotal;
+    document.getElementById("barFill").style.width=(cashTotal?(cashDone/cashTotal*100):0)+"%";
+    document.getElementById("ledgerNote").textContent="+ 부모급여 월 100만원 · 아동수당 월 10.5만원은 매월 별도 입금 · "+doneCount+"/"+items.length+"개 완료";
+    if(realSum>0){ realEl.style.display="block"; realEl.textContent="실제 수령 확인 합계 "+realSum+"만원"; }
+    else realEl.style.display="none";
+  }else if(state.tab==="check"){
+    const items=tabItems("check");
+    const doneCount=items.filter(i=>state.checked[i.id]).length;
+    label.textContent="검진 진행";
+    document.getElementById("cashDone").textContent=doneCount;
+    document.getElementById("cashTotal").textContent=items.length+"개";
+    document.getElementById("barFill").style.width=(items.length?(doneCount/items.length*100):0)+"%";
+    document.getElementById("ledgerNote").textContent="표준 검진 주기: ~28주 4주 간격 → 28~36주 2주 → 36주~ 매주";
+    realEl.style.display="none";
+  }else{
+    const items=tabItems("supply");
+    const doneCount=items.filter(i=>state.checked[i.id]).length;
+    let total=0, vouSum=0;
+    items.forEach(i=>{
+      const p=state.price[i.id]; if(p===undefined) return;
+      const q=state.qty[i.id]||1, cost=p*q;
+      total+=cost; if(i.vou) vouSum+=cost;
+    });
+    label.textContent="준비물 예산 합계";
+    document.getElementById("cashDone").textContent=total;
+    document.getElementById("cashTotal").textContent="만원 입력 기준";
+    document.getElementById("barFill").style.width=(items.length?(doneCount/items.length*100):0)+"%";
+    document.getElementById("ledgerNote").textContent=doneCount+"/"+items.length+"개 준비 완료 · 항목을 펼쳐 수량·가격(만원)을 입력하면 합산됩니다";
+    if(vouSum>0){ realEl.style.display="block"; realEl.textContent="이 중 첫만남이용권(바우처) 사용 가능 "+vouSum+"만원"; }
+    else realEl.style.display="none";
+  }
+}
+
+function renderCard(phase, item, tab){
+  const isDone=!!state.checked[item.id];
+  const isOpen=expanded===item.id;
+  const badge=(tab!=="supply")?ddayBadge(item,isDone):{html:"",urgent:false};
+  const doneDate=state.checkedDates[item.id];
+  const note=state.notes[item.id]||"";
+  const linkBtns=(item.links||[]).map(k=>
+    `<a class="link-btn" href="${LINKS[k].url}" target="_blank" rel="noopener">${LINKS[k].label}</a>`).join("");
+  const calBtn=item.due?`<button class="link-btn ghost" onclick="addToCalendar('${item.id}')">캘린더 등록</button>`:"";
+  const meta=(tab==="supply")
+    ? (state.price[item.id]!==undefined ? (state.qty[item.id]||1)+"개 × "+state.price[item.id]+"만원" : (item.detail?"탭하면 팁 보기":""))
+    : esc(item.where)+" · "+esc(item.when);
+
+  let extra="";
+  if(isOpen){
+    let inner="";
+    if(item.detail) inner+=`<p class="card-detail">${esc(item.detail)}</p>`;
+    inner+=`<div class="card-extra">`;
+    if(linkBtns||calBtn) inner+=`<div class="link-row">${linkBtns}${calBtn}</div>`;
+    inner+=`<textarea class="memo-box" placeholder="메모 (접수번호, 병원 안내, 브랜드 등)" onchange="setNote('${item.id}',this.value)">${esc(note)}</textarea>`;
+    if(tab==="supply"){
+      inner+=`<div class="recv-row">
+        <span>수량</span><input class="recv-box" type="number" inputmode="numeric" min="1" placeholder="1" value="${state.qty[item.id]||""}" onchange="setQty('${item.id}',this.value)">
+        <span>× 가격</span><input class="recv-box" type="number" inputmode="numeric" placeholder="만원" value="${state.price[item.id]!==undefined?state.price[item.id]:""}" onchange="setPrice('${item.id}',this.value)">
+        <span>만원</span>
+      </div>`;
+    }else if(tab==="money"){
+      inner+=`<div class="recv-row">
+        <span>실제 수령 금액</span><input class="recv-box" type="number" inputmode="numeric" placeholder="만원" value="${state.received[item.id]||""}" onchange="setReceived('${item.id}',this.value)"><span>만원</span>
+      </div>`;
+    }
+    if(item.custom) inner+=`<button class="del-btn" onclick="removeCustom('${phase.id}','${item.id}')">항목 삭제</button>`;
+    inner+=`</div>`;
+    extra=inner;
+  }
+
+  return `
+  <li class="card ${isDone?"done":""} ${badge.urgent?"urgent":""}" id="card-${item.id}">
+    <div class="card-main">
+      <button class="tick" aria-label="완료 체크" onclick="toggle('${item.id}')">
+        ${isDone?'<svg viewBox="0 0 16 16" width="13" height="13"><path d="M2.5 8.5l3.5 3.5 7-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':""}
+      </button>
+      <button class="card-text" onclick="toggleExpand('${item.id}')">
+        <span class="card-title">${esc(item.name)}
+          ${item.amount?`<em class="pill">${item.amount}만원</em>`:""}
+          ${badge.html}
+          ${tab==="supply"?supplyTags(item):""}
+          ${item.custom?'<em class="tg tg-custom">직접 추가</em>':""}
+        </span>
+        ${meta?`<span class="card-meta">${meta}${isDone&&doneDate?` · <b>${fmtDot(doneDate)} 완료</b>`:""}</span>`:(isDone&&doneDate?`<span class="card-meta"><b>${fmtDot(doneDate)} 완료</b></span>`:"")}
+      </button>
+      <span class="chev ${isOpen?"open":""}">▾</span>
+    </div>
+    ${extra}
+  </li>`;
 }
 
 function render(){
-  const items=allItems();
-  const cashTotal=items.reduce((s,i)=>s+(i.amount||0),0);
-  const cashDone=items.reduce((s,i)=>s+((state.checked[i.id]&&i.amount)?i.amount:0),0);
-  const doneCount=items.filter(i=>state.checked[i.id]).length;
-  const realSum=Object.values(state.received).reduce((s,n)=>s+n,0);
-
-  document.getElementById("cashDone").textContent=cashDone;
-  document.getElementById("cashTotal").textContent=cashTotal;
-  document.getElementById("barFill").style.width=(cashTotal?(cashDone/cashTotal*100):0)+"%";
-  document.getElementById("ledgerNote").textContent=
-    "+ 부모급여 월 100만원 · 아동수당 월 10.5만원은 매월 별도 입금 · "+doneCount+"/"+items.length+"개 완료";
-  const realEl=document.getElementById("ledgerReal");
-  if(realSum>0){ realEl.style.display="block"; realEl.textContent="실제 수령 확인 합계 "+realSum+"만원"; }
-  else realEl.style.display="none";
-
+  ["money","check","supply"].forEach(t=>{
+    document.getElementById("tab-"+t).className="tab"+(state.tab===t?" on":"");
+  });
   renderWeekLine();
   renderUpcoming();
+  renderLedger();
   const hd=document.getElementById("hideDoneBtn");
-  hd.textContent = state.hideDone ? "완료 항목 보기" : "완료 항목 숨기기";
-  hd.className = "filter-btn" + (state.hideDone ? " on" : "");
+  hd.textContent=state.hideDone?"완료 항목 보기":"완료 항목 숨기기";
+  hd.className="filter-btn"+(state.hideDone?" on":"");
 
+  const tab=state.tab;
   const main=document.getElementById("phases");
-  main.innerHTML=PHASES.map(phase=>{
-    const list=[...phase.items, ...(state.custom[phase.id]||[])];
+  main.innerHTML=TABS[tab].phases.map(phase=>{
+    const list=phaseList(phase);
     const done=list.filter(i=>state.checked[i.id]).length;
-    const visible=state.hideDone ? list.filter(i=>!state.checked[i.id]) : list;
+    const visible=state.hideDone?list.filter(i=>!state.checked[i.id]):list;
+    const cards=visible.map(item=>renderCard(phase,item,tab)).join("");
 
-    const cards=visible.map(item=>{
-      const isDone=!!state.checked[item.id];
-      const isOpen=expanded===item.id;
-      const badge=ddayBadge(item,isDone);
-      const doneDate=state.checkedDates[item.id];
-      const note=state.notes[item.id]||"";
-      const recv=state.received[item.id]||"";
-      const linkBtns=(item.links||[]).map(k=>
-        `<a class="link-btn" href="${LINKS[k].url}" target="_blank" rel="noopener">${LINKS[k].label}</a>`).join("");
-      const calBtn=item.due?`<button class="link-btn ghost" onclick="addToCalendar('${item.id}')">캘린더 등록</button>`:"";
-
-      return `
-      <li class="card ${isDone?"done":""} ${badge.urgent?"urgent":""}" id="card-${item.id}">
-        <div class="card-main">
-          <button class="tick" aria-label="완료 체크" onclick="toggle('${item.id}')">
-            ${isDone?'<svg viewBox="0 0 16 16" width="13" height="13"><path d="M2.5 8.5l3.5 3.5 7-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':""}
-          </button>
-          <button class="card-text" onclick="toggleExpand('${item.id}')">
-            <span class="card-title">${esc(item.name)}
-              ${item.amount?`<em class="pill">${item.amount}만원</em>`:""}
-              ${badge.html}
-              ${item.custom?'<em class="tag-custom">직접 추가</em>':""}
-            </span>
-            <span class="card-meta">${esc(item.where)} · ${esc(item.when)}${isDone&&doneDate?` · <b>${fmtDot(doneDate)} 완료</b>`:""}</span>
-          </button>
-          <span class="chev ${isOpen?"open":""}">▾</span>
-        </div>
-        ${isOpen?`
-          <p class="card-detail">${esc(item.detail)}</p>
-          <div class="card-extra">
-            ${(linkBtns||calBtn)?`<div class="link-row">${linkBtns}${calBtn}</div>`:""}
-            <textarea class="memo-box" placeholder="메모 (접수번호, 담당자, 확인할 것 등)" onchange="setNote('${item.id}',this.value)">${esc(note)}</textarea>
-            <div class="recv-row">
-              <span>실제 수령 금액</span>
-              <input class="recv-box" type="number" inputmode="numeric" placeholder="만원" value="${recv}" onchange="setReceived('${item.id}',this.value)">
-              <span>만원</span>
-            </div>
-            ${item.custom?`<button class="del-btn" onclick="removeCustom('${phase.id}','${item.id}')">항목 삭제</button>`:""}
-          </div>
-        `:""}
-      </li>`;
-    }).join("");
+    let budgetLine="";
+    if(tab==="supply"){
+      let sum=0;
+      list.forEach(i=>{ const p=state.price[i.id]; if(p!==undefined) sum+=p*(state.qty[i.id]||1); });
+      if(sum>0) budgetLine=`<p class="budget-line">이 카테고리 예산 ${sum}만원</p>`;
+    }
 
     const addUI=(addingPhase===phase.id)?`
       <div class="add-form">
-        <input id="add-name" placeholder="항목 이름 (예: 임산부 친환경농산물 꾸러미)">
-        <div class="add-form-row">
+        <input id="add-name" placeholder="${TABS[tab].addPlaceholder}">
+        ${tab==="money"?`<div class="add-form-row">
           <input id="add-amount" type="number" inputmode="numeric" placeholder="금액(만원, 선택)">
           <input id="add-when" placeholder="시기 (예: 출산 후)">
-        </div>
-        <input id="add-where" placeholder="신청처 (예: 보건소)">
+        </div>`:`<input id="add-when" placeholder="시기 (예: 30주 전후)">`}
+        <input id="add-where" placeholder="${tab==="supply"?"구매처·브랜드 (선택)":"신청처·병원 (선택)"}">
         <textarea id="add-detail" placeholder="메모 (조건, 기한, 확인할 것 등)"></textarea>
         <div class="add-actions">
           <button class="btn btn-cancel" onclick="cancelAdd()">취소</button>
@@ -627,7 +782,8 @@ function render(){
         <h2>${esc(phase.label)}</h2>
         <span class="phase-count">${done}/${list.length}</span>
       </div>
-      <p class="phase-sub">${esc(phase.sub)}</p>
+      ${phase.sub?`<p class="phase-sub">${esc(phase.sub)}</p>`:""}
+      ${budgetLine}
       <ul class="items">${cards}</ul>
       ${addUI}
     </section>`;
