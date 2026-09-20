@@ -216,7 +216,8 @@ button{background:none;border:none;cursor:pointer}
   </section>
 
   <p class="foot">사상구보건소 051-310-4846 · 아이사랑 1566-3232<br>
-  체크와 메모는 이 기기에 저장됩니다. 금액과 조건은 신청할 때 보건소·병원에서 한 번 더 확인하세요.</p>
+  체크와 메모는 이 기기에 저장됩니다. 금액과 조건은 신청할 때 보건소·병원에서 한 번 더 확인하세요.<br>
+  수첩 v8</p>
 </div>
 
 <nav class="bar"><div class="bar-in" id="bar"></div></nav>
@@ -823,7 +824,16 @@ importShare();
 if(!Object.keys(S.closed).length) SUPPLY.slice(1).forEach(function(g){ S.closed[g.id]=true; });
 render();
 if(!S.seenGuide) openGuide();
-if("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js")["catch"](function(){});
+if("serviceWorker" in navigator){
+  var hadSW=!!navigator.serviceWorker.controller, reloaded=false;
+  navigator.serviceWorker.addEventListener("controllerchange",function(){
+    if(hadSW&&!reloaded){ reloaded=true; location.reload(); }
+  });
+  navigator.serviceWorker.register("./sw.js").then(function(reg){
+    if(reg.update) reg.update();
+    setInterval(function(){ if(reg.update) reg.update(); },60*60*1000);
+  })["catch"](function(){});
+}
 </script>
 </body>
 </html>
