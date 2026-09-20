@@ -169,6 +169,7 @@ button{background:none;border:none;cursor:pointer}
 .bar button[aria-current="page"] .pip{background:var(--deep)}
 
 .veil{position:fixed;inset:0;background:rgba(20,26,30,.5);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.veil[hidden]{display:none!important}
 .sheet-box{background:var(--paper);width:100%;max-width:480px;max-height:88vh;overflow-y:auto;border-radius:16px 16px 0 0;padding:24px 18px calc(26px + var(--safe-b))}
 .sheet-box h2{font-size:20px;font-weight:600;letter-spacing:-.025em;margin-bottom:5px}
 .lead{font-size:13.5px;color:var(--ink2);line-height:1.6;margin-bottom:16px}
@@ -811,7 +812,8 @@ function openGuide(){
   v.hidden=false;
 }
 function closeGuide(){
-  document.getElementById("guide").hidden=true;
+  var v=document.getElementById("guide");
+  v.hidden=true; v.innerHTML="";
   if(!S.seenGuide){ S.seenGuide=true; save(); }
 }
 
